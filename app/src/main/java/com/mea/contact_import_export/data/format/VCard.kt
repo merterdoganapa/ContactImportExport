@@ -10,7 +10,7 @@ object VCard {
     fun parse(text: String): List<Contact> {
         val contacts = mutableListOf<Contact>()
         var card: MutableList<Property>? = null
-        for (line in unfold(text.removePrefix("﻿"))) {
+        for (line in unfold(text.removePrefix("\uFEFF"))) {
             val property = parseLine(line) ?: continue
             val isCardMarker = property.value.trim().equals("VCARD", ignoreCase = true)
             when {

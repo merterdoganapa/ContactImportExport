@@ -7,7 +7,7 @@ object Csv {
 
     fun write(contacts: List<Contact>): String = buildString {
         // The byte order mark makes Excel read the file as UTF-8.
-        append('﻿')
+        append('\uFEFF')
         append("name,phone,email,address,organization,birthday,note\r\n")
         contacts.forEach { contact ->
             val row = listOf(
@@ -24,7 +24,7 @@ object Csv {
     }
 
     fun parse(text: String): List<Contact> {
-        val clean = text.removePrefix("﻿")
+        val clean = text.removePrefix("\uFEFF")
         val header = clean.lineSequence().firstOrNull().orEmpty()
         val delimiter = if (header.count { it == ';' } > header.count { it == ',' }) ';' else ','
         val rows = readRows(clean, delimiter)
