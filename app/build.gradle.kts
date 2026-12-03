@@ -9,14 +9,14 @@ plugins {
 
 android {
     namespace = "com.mea.contact_import_export"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.mea.contact_import_export"
         minSdk = 28
-        targetSdk = 35
-        versionCode = 21
-        versionName = "2.0"
+        targetSdk = 36
+        versionCode = 22
+        versionName = "2.1"
         buildConfigField("String", "REVENUECAT_ENTITLEMENT_PRO_ID", "\"pro_entitlement\"")
         buildConfigField("String", "REVENUECAT_PRO_PRODUCT_ID", "\"pro\"")
 

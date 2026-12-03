@@ -23,7 +23,7 @@ material = "1.7.6"
 kotlinx-serialization-json = "1.6.2"
 kotlinx-datetime = "0.5.0"
 playServicesAds = "23.6.0"
-revenuecatPurchases = "8.20.0"
+revenuecatPurchases = "10.24.2"
 
 
 [libraries]
