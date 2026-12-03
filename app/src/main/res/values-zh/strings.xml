@@ -9,7 +9,7 @@
     <string name="more">更多</string>
     <string name="import_title">导入</string>
     <string name="export_title">导出</string>
-    <string name="no_contacts_to_export">未找到联系人。按“同步”加载要导出的联系人。</string>
+    <string name="no_contacts_to_export">未找到联系人。</string>
     <string name="sync">同步</string>
     <string name="file_selection_failed">文件选择失败</string>
     <string name="select_all">全选</string>
@@ -34,7 +34,7 @@
     <string name="delete_label">删除</string>
     <string name="merge_label">合并</string>
     <string name="delete_coming_soon">删除功能即将推出</string>
-    <string name="contacts_deleted_count">已从列表中移除 %1$d 个联系人。</string>
+    <string name="contacts_deleted_count">已删除 %1$d 个联系人。</string>
     <string name="undo_label">撤销</string>
     <string name="merge_coming_soon">合并功能即将推出</string>
     <string name="contacts_search_placeholder">按姓名、邮箱或公司搜索</string>
@@ -54,8 +54,8 @@
     <string name="sim_card">SIM 卡</string>
     <string name="phone_contacts">手机联系人</string>
     <string name="local_storage">本地存储</string>
-    <string name="vcf_file">VCF 文件</string>
-    <string name="import_vcf">导入 .vcf</string>
+    <string name="vcf_file">VCF / CSV 文件</string>
+    <string name="import_vcf">导入 .vcf 或 .csv</string>
     <string name="cloud_backup">云备份</string>
     <string name="premium_access">高级访问</string>
     <string name="recent_imports">最近导入</string>
@@ -145,4 +145,14 @@
     <string name="settings_contact_subject">Contact Import &amp; Export 支持</string>
     <string name="settings_no_email_app">未找到邮件应用。</string>
 
+    <string name="import_preview_title">检查联系人</string>
+    <string name="save_to_phone_count">保存到手机 (%1$d)</string>
+    <string name="contacts_saved_count">已保存 %1$d/%2$d 个联系人。</string>
+    <string name="file_no_contacts">无法从此文件读取联系人。</string>
+    <string name="contacts_load_failed">无法加载联系人。</string>
+    <string name="operation_failed">操作失败，请重试。</string>
+    <string name="delete_confirm_message">将从手机和同步账号中删除 %1$d 个联系人。应用内会保留备份。</string>
+    <string name="merge_confirm_message">将把 %1$d 个联系人合并为 %2$d 个。之后可在通讯录应用中取消关联。</string>
+    <string name="contacts_merged_count">已合并 %1$d 个联系人。</string>
+    <string name="work_tag">工作</string>
 </resources>

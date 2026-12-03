@@ -9,7 +9,7 @@
     <string name="more">Еще</string>
     <string name="import_title">Импорт</string>
     <string name="export_title">Экспорт</string>
-    <string name="no_contacts_to_export">Контакты не найдены. Нажмите «Синхронизировать», чтобы загрузить контакты для экспорта.</string>
+    <string name="no_contacts_to_export">Контакты не найдены.</string>
     <string name="sync">Синхронизировать</string>
     <string name="file_selection_failed">Ошибка выбора файла</string>
     <string name="select_all">Выбрать все</string>
@@ -34,7 +34,7 @@
     <string name="delete_label">Удалить</string>
     <string name="merge_label">Объединить</string>
     <string name="delete_coming_soon">Удаление скоро появится</string>
-    <string name="contacts_deleted_count">Из списка удалено контактов: %1$d.</string>
+    <string name="contacts_deleted_count">Удалено контактов: %1$d.</string>
     <string name="undo_label">Отменить</string>
     <string name="merge_coming_soon">Объединение скоро появится</string>
     <string name="contacts_search_placeholder">Поиск по имени, e-mail или компании</string>
@@ -54,8 +54,8 @@
     <string name="sim_card">SIM-карта</string>
     <string name="phone_contacts">Контакты телефона</string>
     <string name="local_storage">Локальное хранилище</string>
-    <string name="vcf_file">Файл VCF</string>
-    <string name="import_vcf">Импорт .vcf</string>
+    <string name="vcf_file">Файл VCF / CSV</string>
+    <string name="import_vcf">Импорт .vcf или .csv</string>
     <string name="cloud_backup">Облачная копия</string>
     <string name="premium_access">Премиум-доступ</string>
     <string name="recent_imports">Недавние импорты</string>
@@ -145,4 +145,14 @@
     <string name="settings_contact_subject">Поддержка Contact Import &amp; Export</string>
     <string name="settings_no_email_app">Почтовое приложение не найдено.</string>
 
+    <string name="import_preview_title">Проверка контактов</string>
+    <string name="save_to_phone_count">Сохранить в телефон (%1$d)</string>
+    <string name="contacts_saved_count">Сохранено контактов: %1$d из %2$d.</string>
+    <string name="file_no_contacts">Не удалось прочитать контакты из файла.</string>
+    <string name="contacts_load_failed">Не удалось загрузить контакты.</string>
+    <string name="operation_failed">Операция не выполнена. Повторите попытку.</string>
+    <string name="delete_confirm_message">Будет удалено контактов: %1$d — с телефона и из синхронизируемых аккаунтов. Копия сохранится в приложении.</string>
+    <string name="merge_confirm_message">Контакты (%1$d) будут объединены в %2$d. Их можно разделить в приложении «Контакты».</string>
+    <string name="contacts_merged_count">Объединено: %1$d.</string>
+    <string name="work_tag">РАБОТА</string>
 </resources>

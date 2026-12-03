@@ -9,7 +9,7 @@
     <string name="more">Más</string>
     <string name="import_title">Importar</string>
     <string name="export_title">Exportar</string>
-    <string name="no_contacts_to_export">No se encontraron contactos. Presiona \'Sincronizar\' para cargar tus contactos para exportación.</string>
+    <string name="no_contacts_to_export">No se encontraron contactos.</string>
     <string name="sync">Sincronizar</string>
     <string name="file_selection_failed">Selección de archivo fallida</string>
     <string name="select_all">Seleccionar todo</string>
@@ -34,7 +34,7 @@
     <string name="delete_label">Eliminar</string>
     <string name="merge_label">Combinar</string>
     <string name="delete_coming_soon">Eliminar estará disponible pronto</string>
-    <string name="contacts_deleted_count">Se eliminaron %1$d contacto(s) de la lista.</string>
+    <string name="contacts_deleted_count">%1$d contacto(s) eliminados.</string>
     <string name="undo_label">Deshacer</string>
     <string name="merge_coming_soon">Combinar estará disponible pronto</string>
     <string name="contacts_search_placeholder">Buscar por nombre, correo o empresa</string>
@@ -54,8 +54,8 @@
     <string name="sim_card">Tarjeta SIM</string>
     <string name="phone_contacts">Contactos del teléfono</string>
     <string name="local_storage">Almacenamiento local</string>
-    <string name="vcf_file">Archivo VCF</string>
-    <string name="import_vcf">Importar .vcf</string>
+    <string name="vcf_file">Archivo VCF / CSV</string>
+    <string name="import_vcf">Importar .vcf o .csv</string>
     <string name="cloud_backup">Copia de seguridad en la nube</string>
     <string name="premium_access">Acceso Premium</string>
     <string name="recent_imports">Importaciones recientes</string>
@@ -145,4 +145,14 @@
     <string name="settings_contact_subject">Soporte de Contact Import &amp; Export</string>
     <string name="settings_no_email_app">No se encontró una app de correo.</string>
 
+    <string name="import_preview_title">Revisar contactos</string>
+    <string name="save_to_phone_count">Guardar en el teléfono (%1$d)</string>
+    <string name="contacts_saved_count">%1$d de %2$d contactos guardados.</string>
+    <string name="file_no_contacts">No se pudieron leer contactos de este archivo.</string>
+    <string name="contacts_load_failed">No se pudieron cargar los contactos.</string>
+    <string name="operation_failed">La operación falló. Inténtalo de nuevo.</string>
+    <string name="delete_confirm_message">Se eliminarán %1$d contacto(s) del teléfono y de las cuentas sincronizadas. Se guarda una copia en la app.</string>
+    <string name="merge_confirm_message">%1$d contactos se vincularán en %2$d. Puedes separarlos luego en tu app de contactos.</string>
+    <string name="contacts_merged_count">%1$d contacto(s) combinados.</string>
+    <string name="work_tag">TRABAJO</string>
 </resources>

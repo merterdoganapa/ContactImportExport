@@ -9,7 +9,7 @@
     <string name="more">Mehr</string>
     <string name="import_title">Importieren</string>
     <string name="export_title">Exportieren</string>
-    <string name="no_contacts_to_export">Keine Kontakte gefunden. Drücken Sie „Synchronisieren“, um Kontakte zum Exportieren zu laden.</string>
+    <string name="no_contacts_to_export">Keine Kontakte gefunden.</string>
     <string name="sync">Synchronisieren</string>
     <string name="file_selection_failed">Dateiauswahl fehlgeschlagen</string>
     <string name="select_all">Alle Auswählen</string>
@@ -34,7 +34,7 @@
     <string name="delete_label">Löschen</string>
     <string name="merge_label">Zusammenführen</string>
     <string name="delete_coming_soon">Löschen kommt bald</string>
-    <string name="contacts_deleted_count">%1$d Kontakt(e) aus der Liste entfernt.</string>
+    <string name="contacts_deleted_count">%1$d Kontakt(e) gelöscht.</string>
     <string name="undo_label">Rückgängig</string>
     <string name="merge_coming_soon">Zusammenführen kommt bald</string>
     <string name="contacts_search_placeholder">Nach Name, E-Mail oder Firma suchen</string>
@@ -54,8 +54,8 @@
     <string name="sim_card">SIM-Karte</string>
     <string name="phone_contacts">Telefonkontakte</string>
     <string name="local_storage">Lokaler Speicher</string>
-    <string name="vcf_file">VCF-Datei</string>
-    <string name="import_vcf">.vcf importieren</string>
+    <string name="vcf_file">VCF-/CSV-Datei</string>
+    <string name="import_vcf">.vcf oder .csv importieren</string>
     <string name="cloud_backup">Cloud-Backup</string>
     <string name="premium_access">Premium-Zugang</string>
     <string name="recent_imports">Letzte Importe</string>
@@ -145,4 +145,14 @@
     <string name="settings_contact_subject">Contact Import &amp; Export Support</string>
     <string name="settings_no_email_app">Keine E-Mail-App gefunden.</string>
 
+    <string name="import_preview_title">Kontakte prüfen</string>
+    <string name="save_to_phone_count">Auf dem Telefon speichern (%1$d)</string>
+    <string name="contacts_saved_count">%1$d von %2$d Kontakten gespeichert.</string>
+    <string name="file_no_contacts">Aus dieser Datei konnten keine Kontakte gelesen werden.</string>
+    <string name="contacts_load_failed">Kontakte konnten nicht geladen werden.</string>
+    <string name="operation_failed">Der Vorgang ist fehlgeschlagen. Bitte erneut versuchen.</string>
+    <string name="delete_confirm_message">%1$d Kontakt(e) werden vom Telefon und aus synchronisierten Konten gelöscht. Eine Sicherung bleibt in der App.</string>
+    <string name="merge_confirm_message">%1$d Kontakte werden zu %2$d verknüpft. Du kannst die Verknüpfung später in der Kontakte-App aufheben.</string>
+    <string name="contacts_merged_count">%1$d Kontakt(e) zusammengeführt.</string>
+    <string name="work_tag">ARBEIT</string>
 </resources>

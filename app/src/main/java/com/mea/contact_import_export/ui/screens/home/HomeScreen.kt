@@ -4,7 +4,6 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.app.Activity
-import android.app.Activity.RESULT_OK
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.widget.Toast
@@ -12,7 +11,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -40,6 +38,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.mea.contact_import_export.R
+import com.mea.contact_import_export.ui.screens.home.components.ImportPreviewScreen
+import com.mea.contact_import_export.ui.components.ConfirmDialog
+import com.mea.contact_import_export.data.contacts.FileFormat
+import com.mea.contact_import_export.data.contacts.Duplicates
 import com.mea.contact_import_export.data.ImportHistoryPreference
 import com.mea.contact_import_export.data.PurchaseResult
 import com.mea.contact_import_export.data.RestoreResult
@@ -54,6 +56,28 @@ import com.mea.contact_import_export.ui.screens.importcontacts.ImportContactsScr
 import kotlinx.coroutines.launch
 
 private const val IMPORT_HISTORY_ROUTE = "import_history"
+private const val IMPORT_PREVIEW_ROUTE = "import_preview"
+
+private val IMPORT_MIME_TYPES = arrayOf(
+    "text/x-vcard",
+    "text/vcard",
+    "text/directory",
+    "text/csv",
+    "text/comma-separated-values"
+)
+
+private enum class PermissionAction(vararg val required: String) {
+    None,
+    Sync(Manifest.permission.READ_CONTACTS),
+    ImportPhone(Manifest.permission.READ_CONTACTS),
+    SaveImport(Manifest.permission.WRITE_CONTACTS),
+    Delete(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS),
+    Merge(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS);
+
+    val permissions: Array<String> get() = arrayOf(*required)
+}
+
+private enum class PendingDialog { None, Delete, Merge }
 
 @Composable
 fun AppContent(
@@ -84,11 +108,16 @@ fun AppContent(
     val navigationBarColor = if (showBottomBar) Color.White else Color(0xFFF3F5F8)
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
-    var isPhoneImporting by rememberSaveable { mutableStateOf(false) }
-    var phoneImportRequested by rememberSaveable { mutableStateOf(false) }
-    var navigateToContactsAfterImport by rememberSaveable { mutableStateOf(false) }
+    var isPhoneImporting by remember { mutableStateOf(false) }
+    var pendingPermissionAction by rememberSaveable { mutableStateOf(PermissionAction.None) }
+    var pendingDialog by remember { mutableStateOf(PendingDialog.None) }
+    val importUiState by importContactsViewModel.uiState.collectAsState()
+
+    fun showMessage(message: String) {
+        coroutineScope.launch { snackbarHostState.showSnackbar(message) }
+    }
+
     var defaultExportContactGroup by rememberSaveable { mutableStateOf(ExportContactGroup.All) }
-    var previousLoadingState by remember { mutableStateOf(false) }
 
     SideEffect {
         val window = activity?.window ?: return@SideEffect
@@ -99,92 +128,127 @@ fun AppContent(
         controller.isAppearanceLightNavigationBars = true
     }
 
-    val readContactsPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
-        exportUiState.hasPermission = isGranted
-        if (isGranted) {
-            exportContactsViewModel.loadContacts()
-        } else if (phoneImportRequested) {
+    fun hasPermission(permission: String) =
+        ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+
+    fun importFromPhone() {
+        isPhoneImporting = true
+        exportContactsViewModel.loadContacts { count ->
             isPhoneImporting = false
-            phoneImportRequested = false
+            if (count == null) {
+                showMessage(context.getString(R.string.contacts_load_failed))
+                return@loadContacts
+            }
+            navController.navigate(MainTab.Contacts.route) { launchSingleTop = true }
+            coroutineScope.launch {
+                ImportHistoryPreference.addRecentImport(context, ImportHistoryPreference.SOURCE_PHONE, count)
+            }
+            showMessage(
+                context.getString(
+                    if (count == 0) R.string.no_phone_contacts_found else R.string.phone_import_completed
+                )
+            )
+        }
+    }
+
+    fun saveImport() {
+        importContactsViewModel.saveSelected { saved, total ->
+            navController.popBackStack()
+            coroutineScope.launch {
+                ImportHistoryPreference.addRecentImport(context, ImportHistoryPreference.SOURCE_VCF, saved)
+            }
+            if (hasPermission(Manifest.permission.READ_CONTACTS)) exportContactsViewModel.loadContacts()
+            showMessage(context.getString(R.string.contacts_saved_count, saved, total))
+        }
+    }
+
+    fun runPermitted(action: PermissionAction) {
+        when (action) {
+            PermissionAction.None -> Unit
+            PermissionAction.Sync -> exportContactsViewModel.loadContacts()
+            PermissionAction.ImportPhone -> importFromPhone()
+            PermissionAction.SaveImport -> saveImport()
+            PermissionAction.Delete -> pendingDialog = PendingDialog.Delete
+            PermissionAction.Merge -> pendingDialog = PendingDialog.Merge
+        }
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        val action = pendingPermissionAction
+        pendingPermissionAction = PermissionAction.None
+        if (results.isNotEmpty() && results.values.all { it }) {
+            runPermitted(action)
+        } else {
+            showMessage(context.getString(R.string.phone_import_permission_required))
+        }
+    }
+
+    fun withPermissions(action: PermissionAction) {
+        val required = action.permissions
+        if (required.all(::hasPermission)) {
+            runPermitted(action)
+        } else {
+            pendingPermissionAction = action
+            permissionLauncher.launch(required)
         }
     }
 
     val importFilePickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartActivityForResult()
-    ) { result ->
-        if (result.resultCode == RESULT_OK) {
-            val uri = result.data?.data
-            if (uri != null && activity != null) {
-                importContactsViewModel.showAdAndProcessVcfFile(
-                    activity = activity,
-                    context = activity,
-                    uri = uri
-                ) { importedCount ->
-                    coroutineScope.launch {
-                        ImportHistoryPreference.addRecentImport(
-                            context = context,
-                            source = ImportHistoryPreference.SOURCE_VCF,
-                            contactCount = importedCount
-                        )
-                    }
-                }
-                Toast.makeText(context, context.getString(R.string.import_started), Toast.LENGTH_SHORT).show()
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        importContactsViewModel.readFile(uri) { count ->
+            if (count == null || count == 0) {
+                showMessage(context.getString(R.string.file_no_contacts))
+            } else {
+                navController.navigate(IMPORT_PREVIEW_ROUTE) { launchSingleTop = true }
             }
         }
     }
 
     LaunchedEffect(Unit) {
-        importContactsViewModel.setLauncher(importFilePickerLauncher)
-        val hasPermission = ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.READ_CONTACTS
-        ) == PackageManager.PERMISSION_GRANTED
-        exportUiState.hasPermission = hasPermission
+        if (hasPermission(Manifest.permission.READ_CONTACTS)) exportContactsViewModel.loadContacts()
     }
 
-    LaunchedEffect(exportUiState.isLoading, exportUiState.hasPermission, phoneImportRequested) {
-        if (!phoneImportRequested) {
-            previousLoadingState = exportUiState.isLoading
-            return@LaunchedEffect
-        }
-
-        if (!exportUiState.hasPermission && !exportUiState.isLoading) {
-            isPhoneImporting = false
-            phoneImportRequested = false
-            navigateToContactsAfterImport = false
-            previousLoadingState = false
-            coroutineScope.launch {
-                snackbarHostState.showSnackbar(context.getString(R.string.phone_import_permission_required))
-            }
-            return@LaunchedEffect
-        }
-
-        if (previousLoadingState && !exportUiState.isLoading) {
-            val message = if (exportUiState.allContacts.isEmpty()) {
-                context.getString(R.string.no_phone_contacts_found)
-            } else {
-                context.getString(R.string.phone_import_completed)
-            }
-            isPhoneImporting = false
-            phoneImportRequested = false
-            if (navigateToContactsAfterImport) {
-                navController.navigate(MainTab.Contacts.route) {
-                    launchSingleTop = true
+    when (pendingDialog) {
+        PendingDialog.None -> Unit
+        PendingDialog.Delete -> ConfirmDialog(
+            title = stringResource(R.string.delete_label),
+            message = stringResource(R.string.delete_confirm_message, exportUiState.selectedContacts.size),
+            confirmLabel = stringResource(R.string.delete_label),
+            onConfirm = {
+                pendingDialog = PendingDialog.None
+                exportContactsViewModel.deleteSelected { count ->
+                    showMessage(
+                        if (count == null) context.getString(R.string.operation_failed)
+                        else context.getString(R.string.contacts_deleted_count, count)
+                    )
                 }
-                navigateToContactsAfterImport = false
-            }
-            coroutineScope.launch {
-                ImportHistoryPreference.addRecentImport(
-                    context = context,
-                    source = ImportHistoryPreference.SOURCE_PHONE,
-                    contactCount = exportUiState.allContacts.size
-                )
-                snackbarHostState.showSnackbar(message)
-            }
+            },
+            onDismiss = { pendingDialog = PendingDialog.None }
+        )
+
+        PendingDialog.Merge -> {
+            val selected = exportUiState.selectedContacts
+            val groups = remember(selected) { Duplicates.find(selected).ifEmpty { listOf(selected) } }
+            ConfirmDialog(
+                title = stringResource(R.string.merge_label),
+                message = stringResource(R.string.merge_confirm_message, groups.sumOf { it.size }, groups.size),
+                confirmLabel = stringResource(R.string.merge_label),
+                onConfirm = {
+                    pendingDialog = PendingDialog.None
+                    exportContactsViewModel.linkContacts(groups) { count ->
+                        showMessage(
+                            if (count == null || count == 0) context.getString(R.string.operation_failed)
+                            else context.getString(R.string.contacts_merged_count, count)
+                        )
+                    }
+                },
+                onDismiss = { pendingDialog = PendingDialog.None }
+            )
         }
-        previousLoadingState = exportUiState.isLoading
     }
 
     Scaffold(
@@ -219,15 +283,9 @@ fun AppContent(
                     searchText = exportUiState.searchText,
                     selectedContacts = exportUiState.selectedContacts,
                     onSearchTextChange = exportContactsViewModel::searchContacts,
-                    onSync = {
-                        exportContactsViewModel.syncContacts {
-                            readContactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
-                        }
-                    },
-                    onContactClick = exportContactsViewModel::updateSelectedContacts,
-                    onSelectContacts = { contacts ->
-                        exportContactsViewModel.updateSelectedContacts(contacts.toMutableList())
-                    },
+                    onSync = { withPermissions(PermissionAction.Sync) },
+                    onContactClick = exportContactsViewModel::toggleSelection,
+                    onSelectContacts = exportContactsViewModel::setSelection,
                     onImportContacts = {
                         if (currentRoute != MainTab.Import.route) {
                             navController.navigate(MainTab.Import.route) {
@@ -247,38 +305,15 @@ fun AppContent(
                             }
                         }
                     },
-                    onDeleteSelected = {
-                        val removedCount = exportContactsViewModel.removeSelectedContactsFromList()
-                        if (removedCount > 0) {
-                            coroutineScope.launch {
-                                val result = snackbarHostState.showSnackbar(
-                                    message = context.getString(R.string.contacts_deleted_count, removedCount),
-                                    actionLabel = context.getString(R.string.undo_label),
-                                    withDismissAction = true
-                                )
-                                if (result == SnackbarResult.ActionPerformed) {
-                                    exportContactsViewModel.undoLastDeletedContacts()
-                                }
-                            }
-                        }
-                    },
-                    onMergeSelected = {
-                        Toast.makeText(context, R.string.merge_coming_soon, Toast.LENGTH_SHORT).show()
-                    }
+                    onDeleteSelected = { withPermissions(PermissionAction.Delete) },
+                    onMergeSelected = { withPermissions(PermissionAction.Merge) }
                 )
             }
             composable(MainTab.Import.route) {
                 ImportScreen(
-                    onImportPhone = {
-                        isPhoneImporting = true
-                        phoneImportRequested = true
-                        navigateToContactsAfterImport = true
-                        exportContactsViewModel.syncContacts {
-                            readContactsPermissionLauncher.launch(Manifest.permission.READ_CONTACTS)
-                        }
-                    },
-                    isImportingPhone = isPhoneImporting,
-                    onImportVcf = { importContactsViewModel.selectVcfFile() },
+                    onImportPhone = { withPermissions(PermissionAction.ImportPhone) },
+                    isImportingPhone = isPhoneImporting || importUiState.isWorking,
+                    onImportVcf = { importFilePickerLauncher.launch(IMPORT_MIME_TYPES) },
                     onViewAllRecentImports = {
                         if (currentRoute != IMPORT_HISTORY_ROUTE) {
                             navController.navigate(IMPORT_HISTORY_ROUTE) {
@@ -304,33 +339,29 @@ fun AppContent(
             composable(MainTab.Export.route) {
                 ExportScreen(
                     defaultExportContactGroup = defaultExportContactGroup,
-                    allContactsCount = exportUiState.allContacts.size,
-                    selectedContactsCount = exportUiState.selectedContacts.size,
-                    onExportRequest = { group, format ->
-                        if (format == "csv" && !premiumUiState.isProUser) {
-                            coroutineScope.launch {
-                                snackbarHostState.showSnackbar(context.getString(R.string.csv_pro_required))
+                    allContacts = exportUiState.allContacts,
+                    selectedContacts = exportUiState.selectedContacts,
+                    onExportRequest = { contacts, format ->
+                        if (format == FileFormat.Csv && !premiumUiState.isProUser) {
+                            showMessage(context.getString(R.string.csv_pro_required))
+                        } else if (contacts.isEmpty()) {
+                            showMessage(context.getString(R.string.no_contacts_to_export_now))
+                        } else {
+                            exportContactsViewModel.share(contacts, format) { intent ->
+                                if (intent == null) showMessage(context.getString(R.string.operation_failed))
+                                else context.startActivity(intent)
                             }
-                            return@ExportScreen
                         }
-                        if (activity == null) return@ExportScreen
-                        val selected = when (group) {
-                            ExportContactGroup.All -> exportUiState.allContacts.toMutableList()
-                            ExportContactGroup.Selected -> exportUiState.selectedContacts.toMutableList()
-                        }
-                        if (selected.isEmpty()) {
-                            coroutineScope.launch {
-                                snackbarHostState.showSnackbar(context.getString(R.string.no_contacts_to_export_now))
-                            }
-                            return@ExportScreen
-                        }
-                        exportContactsViewModel.updateSelectedContacts(selected)
-                        exportContactsViewModel.showAdAndExportContacts(
-                            activity = activity,
-                            context = activity,
-                            format = format
-                        )
                     }
+                )
+            }
+            composable(IMPORT_PREVIEW_ROUTE) {
+                ImportPreviewScreen(
+                    state = importUiState,
+                    onBack = { navController.popBackStack() },
+                    onToggle = importContactsViewModel::toggle,
+                    onSelectAll = importContactsViewModel::setAllSelected,
+                    onSave = { withPermissions(PermissionAction.SaveImport) }
                 )
             }
             composable(MainTab.Settings.route) {

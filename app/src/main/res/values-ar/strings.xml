@@ -9,7 +9,7 @@
     <string name="more">المزيد</string>
     <string name="import_title">استيراد</string>
     <string name="export_title">تصدير</string>
-    <string name="no_contacts_to_export">لم يتم العثور على جهات الاتصال. اضغط على "مزامنة" لتحميل جهات الاتصال للتصدير.</string>
+    <string name="no_contacts_to_export">لم يتم العثور على جهات اتصال.</string>
     <string name="sync">مزامنة</string>
     <string name="file_selection_failed">فشل في اختيار الملف</string>
     <string name="select_all">اختيار الكل</string>
@@ -34,7 +34,7 @@
     <string name="delete_label">حذف</string>
     <string name="merge_label">دمج</string>
     <string name="delete_coming_soon">ميزة الحذف قادمة قريبًا</string>
-    <string name="contacts_deleted_count">تمت إزالة %1$d جهة اتصال من القائمة.</string>
+    <string name="contacts_deleted_count">تم حذف %1$d من جهات الاتصال.</string>
     <string name="undo_label">تراجع</string>
     <string name="merge_coming_soon">ميزة الدمج قادمة قريبًا</string>
     <string name="contacts_search_placeholder">ابحث بالاسم أو البريد الإلكتروني أو الشركة</string>
@@ -54,8 +54,8 @@
     <string name="sim_card">بطاقة SIM</string>
     <string name="phone_contacts">جهات اتصال الهاتف</string>
     <string name="local_storage">التخزين المحلي</string>
-    <string name="vcf_file">ملف VCF</string>
-    <string name="import_vcf">استيراد .vcf</string>
+    <string name="vcf_file">ملف VCF / CSV</string>
+    <string name="import_vcf">استيراد .vcf أو .csv</string>
     <string name="cloud_backup">النسخ الاحتياطي السحابي</string>
     <string name="premium_access">وصول Premium</string>
     <string name="recent_imports">عمليات الاستيراد الأخيرة</string>
@@ -145,4 +145,14 @@
     <string name="settings_contact_subject">دعم Contact Import &amp; Export</string>
     <string name="settings_no_email_app">لم يتم العثور على تطبيق بريد إلكتروني.</string>
 
+    <string name="import_preview_title">مراجعة جهات الاتصال</string>
+    <string name="save_to_phone_count">حفظ في الهاتف (%1$d)</string>
+    <string name="contacts_saved_count">تم حفظ %1$d من %2$d من جهات الاتصال.</string>
+    <string name="file_no_contacts">تعذرت قراءة جهات اتصال من هذا الملف.</string>
+    <string name="contacts_load_failed">تعذر تحميل جهات الاتصال.</string>
+    <string name="operation_failed">فشلت العملية. حاول مرة أخرى.</string>
+    <string name="delete_confirm_message">سيتم حذف %1$d من جهات الاتصال من هاتفك والحسابات المتزامنة. تُحفظ نسخة احتياطية في التطبيق.</string>
+    <string name="merge_confirm_message">سيتم ربط %1$d من جهات الاتصال في %2$d. يمكنك فك الربط لاحقًا من تطبيق جهات الاتصال.</string>
+    <string name="contacts_merged_count">تم دمج %1$d.</string>
+    <string name="work_tag">عمل</string>
 </resources>

@@ -8,7 +8,7 @@
     <string name="more">More</string>
     <string name="import_title">Import</string>
     <string name="export_title">Export</string>
-    <string name="no_contacts_to_export">No contacts found. Press \'Sync\' to load your contacts for export.</string>
+    <string name="no_contacts_to_export">No contacts found.</string>
     <string name="sync">Sync</string>
     <string name="file_selection_failed">File selection failed</string>
     <string name="select_all">Select all</string>
@@ -33,7 +33,7 @@
     <string name="delete_label">Delete</string>
     <string name="merge_label">Merge</string>
     <string name="delete_coming_soon">Delete is coming soon</string>
-    <string name="contacts_deleted_count">%1$d contact(s) removed from list.</string>
+    <string name="contacts_deleted_count">%1$d contact(s) deleted.</string>
     <string name="undo_label">Undo</string>
     <string name="merge_coming_soon">Merge is coming soon</string>
     <string name="contacts_search_placeholder">Search by name, email or company</string>
@@ -53,8 +53,8 @@
     <string name="sim_card">SIM Card</string>
     <string name="phone_contacts">Phone Contacts</string>
     <string name="local_storage">Local storage</string>
-    <string name="vcf_file">VCF File</string>
-    <string name="import_vcf">Import .vcf</string>
+    <string name="vcf_file">VCF / CSV file</string>
+    <string name="import_vcf">Import .vcf or .csv</string>
     <string name="cloud_backup">Cloud Backup</string>
     <string name="premium_access">Premium access</string>
     <string name="recent_imports">Recent Imports</string>
@@ -143,4 +143,14 @@
     <string name="contacts_empty_export_title">Export and Share</string>
     <string name="contacts_empty_export_description">Keep your contacts synced and share them as VCF files whenever you need.</string>
     <string name="go_to_export">Go to Export</string>
+    <string name="import_preview_title">Review contacts</string>
+    <string name="save_to_phone_count">Save to phone (%1$d)</string>
+    <string name="contacts_saved_count">%1$d of %2$d contacts saved.</string>
+    <string name="file_no_contacts">No contacts could be read from this file.</string>
+    <string name="contacts_load_failed">Contacts could not be loaded.</string>
+    <string name="operation_failed">The operation failed. Please try again.</string>
+    <string name="delete_confirm_message">%1$d contact(s) will be deleted from your phone and synced accounts. A backup is kept in the app.</string>
+    <string name="merge_confirm_message">%1$d contacts will be linked into %2$d contact(s). You can unlink them later in your contacts app.</string>
+    <string name="contacts_merged_count">%1$d contact(s) merged.</string>
+    <string name="work_tag">WORK</string>
 </resources>

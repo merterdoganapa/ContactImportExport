@@ -9,7 +9,7 @@
     <string name="more">Mais</string>
     <string name="import_title">Importar</string>
     <string name="export_title">Exportar</string>
-    <string name="no_contacts_to_export">Nenhum contato encontrado. Pressione \'Sincronizar\' para carregar seus contatos para exportação.</string>
+    <string name="no_contacts_to_export">Nenhum contato encontrado.</string>
     <string name="sync">Sincronizar</string>
     <string name="file_selection_failed">Falha na seleção do arquivo</string>
     <string name="select_all">Selecionar tudo</string>
@@ -34,7 +34,7 @@
     <string name="delete_label">Excluir</string>
     <string name="merge_label">Mesclar</string>
     <string name="delete_coming_soon">Excluir em breve</string>
-    <string name="contacts_deleted_count">%1$d contato(s) removido(s) da lista.</string>
+    <string name="contacts_deleted_count">%1$d contato(s) excluídos.</string>
     <string name="undo_label">Desfazer</string>
     <string name="merge_coming_soon">Mesclagem em breve</string>
     <string name="contacts_search_placeholder">Pesquisar por nome, e-mail ou empresa</string>
@@ -54,8 +54,8 @@
     <string name="sim_card">Cartão SIM</string>
     <string name="phone_contacts">Contatos do telefone</string>
     <string name="local_storage">Armazenamento local</string>
-    <string name="vcf_file">Arquivo VCF</string>
-    <string name="import_vcf">Importar .vcf</string>
+    <string name="vcf_file">Arquivo VCF / CSV</string>
+    <string name="import_vcf">Importar .vcf ou .csv</string>
     <string name="cloud_backup">Backup na nuvem</string>
     <string name="premium_access">Acesso Premium</string>
     <string name="recent_imports">Importações recentes</string>
@@ -145,4 +145,14 @@
     <string name="settings_contact_subject">Suporte Contact Import &amp; Export</string>
     <string name="settings_no_email_app">Nenhum aplicativo de e-mail encontrado.</string>
 
+    <string name="import_preview_title">Revisar contatos</string>
+    <string name="save_to_phone_count">Salvar no telefone (%1$d)</string>
+    <string name="contacts_saved_count">%1$d de %2$d contatos salvos.</string>
+    <string name="file_no_contacts">Não foi possível ler contatos deste arquivo.</string>
+    <string name="contacts_load_failed">Não foi possível carregar os contatos.</string>
+    <string name="operation_failed">A operação falhou. Tente novamente.</string>
+    <string name="delete_confirm_message">%1$d contato(s) serão excluídos do telefone e das contas sincronizadas. Um backup fica no app.</string>
+    <string name="merge_confirm_message">%1$d contatos serão vinculados em %2$d. Você pode desvincular depois no app de contatos.</string>
+    <string name="contacts_merged_count">%1$d contato(s) mesclados.</string>
+    <string name="work_tag">TRABALHO</string>
 </resources>

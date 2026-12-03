@@ -9,7 +9,7 @@
     <string name="more">Daha Fazla</string>
     <string name="import_title">İçe Aktar</string>
     <string name="export_title">Dışa Aktar</string>
-    <string name="no_contacts_to_export">Dışa aktarılacak kişi bulunamadı. Kişileri yüklemek için \'Senkronize Et\' tuşuna basın.</string>
+    <string name="no_contacts_to_export">Kişi bulunamadı.</string>
     <string name="sync">Senkronize Et</string>
     <string name="file_selection_failed">Dosya seçimi başarısız</string>
     <string name="select_all">Tümünü Seç</string>
@@ -34,7 +34,7 @@
     <string name="delete_label">Sil</string>
     <string name="merge_label">Birleştir</string>
     <string name="delete_coming_soon">Silme yakında eklenecek</string>
-    <string name="contacts_deleted_count">%1$d kişi listeden kaldırıldı.</string>
+    <string name="contacts_deleted_count">%1$d kişi silindi.</string>
     <string name="undo_label">Geri Al</string>
     <string name="merge_coming_soon">Birleştirme yakında eklenecek</string>
     <string name="contacts_search_placeholder">Ada, e-postaya veya şirkete göre ara</string>
@@ -54,8 +54,8 @@
     <string name="sim_card">SIM Kart</string>
     <string name="phone_contacts">Telefon Kişileri</string>
     <string name="local_storage">Yerel depolama</string>
-    <string name="vcf_file">VCF Dosyası</string>
-    <string name="import_vcf">.vcf içe aktar</string>
+    <string name="vcf_file">VCF / CSV dosyası</string>
+    <string name="import_vcf">.vcf veya .csv içe aktar</string>
     <string name="cloud_backup">Bulut Yedek</string>
     <string name="premium_access">Premium erişim</string>
     <string name="recent_imports">Son İçe Aktarmalar</string>
@@ -145,4 +145,14 @@
     <string name="settings_contact_subject">Contact Import &amp; Export Destek</string>
     <string name="settings_no_email_app">E-posta uygulaması bulunamadı.</string>
 
+    <string name="import_preview_title">Kişileri gözden geçir</string>
+    <string name="save_to_phone_count">Rehbere kaydet (%1$d)</string>
+    <string name="contacts_saved_count">%2$d kişiden %1$d tanesi kaydedildi.</string>
+    <string name="file_no_contacts">Bu dosyadan kişi okunamadı.</string>
+    <string name="contacts_load_failed">Kişiler yüklenemedi.</string>
+    <string name="operation_failed">İşlem başarısız oldu. Lütfen tekrar deneyin.</string>
+    <string name="delete_confirm_message">%1$d kişi telefonunuzdan ve eşitlenen hesaplardan silinecek. Uygulamada bir yedek tutulur.</string>
+    <string name="merge_confirm_message">%1$d kişi %2$d kişi olarak birleştirilecek. Daha sonra rehber uygulamasından ayırabilirsiniz.</string>
+    <string name="contacts_merged_count">%1$d kişi birleştirildi.</string>
+    <string name="work_tag">İŞ</string>
 </resources>

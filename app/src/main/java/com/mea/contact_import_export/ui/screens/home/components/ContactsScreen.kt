@@ -69,6 +69,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mea.contact_import_export.R
+import com.mea.contact_import_export.data.contacts.Duplicates
 import com.mea.contact_import_export.data.model.Contact
 import com.mea.contact_import_export.ui.components.PrimaryButton
 import com.mea.contact_import_export.ui.theme.PrimaryColor
@@ -89,14 +90,11 @@ fun ContactsScreen(
     onDeleteSelected: () -> Unit,
     onMergeSelected: () -> Unit
 ) {
-    val duplicateContacts = remember(contacts) { findDuplicateContacts(contacts) }
+    val duplicateContacts = remember(contacts) { Duplicates.find(contacts).flatten() }
     val duplicateCount = duplicateContacts.size
     var showOnlyDuplicates by rememberSaveable { mutableStateOf(false) }
 
     val sourceContacts = if (showOnlyDuplicates) duplicateContacts else contacts
-    val allSourceSelected = sourceContacts.isNotEmpty() && sourceContacts.all { contact ->
-        selectedContacts.contains(contact)
-    }
     val filteredContacts = remember(sourceContacts, searchText) {
         sourceContacts.filter { contact ->
             contact.name.contains(searchText, ignoreCase = true) ||
@@ -104,6 +102,10 @@ fun ContactsScreen(
                     contact.email.orEmpty().contains(searchText, ignoreCase = true)
         }
     }
+
+    val selectedIds = remember(selectedContacts) { selectedContacts.mapTo(HashSet()) { it.id } }
+    val allVisibleSelected = filteredContacts.isNotEmpty() &&
+            filteredContacts.all { it.id in selectedIds }
 
     val groupedContacts = remember(filteredContacts) {
         filteredContacts.groupBy { contact ->
@@ -158,11 +160,11 @@ fun ContactsScreen(
                                     color = PrimaryColor
                                 )
                             }
-//                            CircleActionButton(
-//                                onClick = onSync,
-//                                icon = Icons.Default.Refresh,
-//                                contentDescription = stringResource(id = R.string.sync_contacts)
-//                            )
+                            CircleActionButton(
+                                onClick = onSync,
+                                icon = Icons.Default.Refresh,
+                                contentDescription = stringResource(id = R.string.sync_contacts)
+                            )
                         }
                     }
                 }
@@ -198,16 +200,21 @@ fun ContactsScreen(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.End
                         ) {
-                            if (allSourceSelected) {
+                            if (allVisibleSelected) {
                                 TextButton(
-                                    onClick = { onSelectContacts(emptyList()) }
+                                    onClick = {
+                                        val visible = filteredContacts.mapTo(HashSet()) { it.id }
+                                        onSelectContacts(selectedContacts.filterNot { it.id in visible })
+                                    }
                                 ) {
                                     Text(text = stringResource(id = R.string.deselect_all))
                                 }
                             } else {
                                 TextButton(
-                                    onClick = { onSelectContacts(sourceContacts) },
-                                    enabled = sourceContacts.isNotEmpty()
+                                    onClick = {
+                                        onSelectContacts((selectedContacts + filteredContacts).distinctBy { it.id })
+                                    },
+                                    enabled = filteredContacts.isNotEmpty()
                                 ) {
                                     Text(text = stringResource(id = R.string.select_all))
                                 }
@@ -223,7 +230,7 @@ fun ContactsScreen(
                             showOnlyDuplicates = showOnlyDuplicates,
                             onCleanUpClick = {
                                 showOnlyDuplicates = !showOnlyDuplicates
-                                onSelectContacts(duplicateContacts)
+                                onSelectContacts(if (showOnlyDuplicates) duplicateContacts else emptyList())
                             }
                         )
                     }
@@ -262,10 +269,10 @@ fun ContactsScreen(
                                     .padding(vertical = 4.dp)
                             )
                         }
-                        items(people, key = { "${it.id}-${it.phoneNumber}" }) { contact ->
+                        items(people, key = { it.id }) { contact ->
                             ContactListRow(
                                 contact = contact,
-                                selected = selectedContacts.contains(contact),
+                                selected = contact.id in selectedIds,
                                 onClick = { onContactClick(contact) }
                             )
                         }
@@ -319,6 +326,14 @@ fun ContactsScreen(
                                 tint = Color.White,
                                 onClick = onExportSelected
                             )
+                            if (selectedContacts.size > 1) {
+                                BottomActionIcon(
+                                    icon = Icons.Default.Person,
+                                    text = stringResource(id = R.string.merge_label),
+                                    tint = Color.White,
+                                    onClick = onMergeSelected
+                                )
+                            }
                             BottomActionIcon(
                                 icon = Icons.Default.Delete,
                                 text = stringResource(id = R.string.delete_label),
@@ -630,16 +645,6 @@ private fun DuplicatesCard(
                 }
             }
         }
-        Text(
-            text = "PRO",
-            color = Color.White,
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .clip(RoundedCornerShape(bottomStart = 8.dp))
-                .background(PrimaryColor)
-                .padding(horizontal = 8.dp, vertical = 3.dp)
-        )
     }
 }
 
@@ -650,12 +655,12 @@ private fun ContactListRow(
     onClick: () -> Unit
 ) {
     val subtitle = when {
-        !contact.phoneNumber.isNullOrBlank() -> "Mobile: ${contact.phoneNumber}"
+        !contact.phoneNumber.isNullOrBlank() -> contact.phoneNumber.orEmpty()
         !contact.email.isNullOrBlank() -> contact.email
         !contact.address.isNullOrBlank() -> contact.address
         else -> stringResource(id = R.string.no_info_available)
     }
-    val showWorkTag = contact.email.isNullOrBlank() && !contact.address.isNullOrBlank()
+    val showWorkTag = contact.organization.isNotBlank()
     val backgroundColor = if (selected) Color(0xFFEDF4FF) else Color.White
     val borderColor = if (selected) Color(0xFFB8D7FF) else Color.Transparent
 
@@ -722,7 +727,7 @@ private fun ContactListRow(
                     fontWeight = FontWeight.SemiBold
                 )
                 Text(
-                    text = subtitle,
+                    text = subtitle.orEmpty(),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFF7A8593)
                 )
@@ -735,7 +740,7 @@ private fun ContactListRow(
                         .padding(horizontal = 8.dp, vertical = 3.dp)
                 ) {
                     Text(
-                        text = "WORK",
+                        text = stringResource(id = R.string.work_tag),
                         color = Color(0xFF667085),
                         style = MaterialTheme.typography.labelSmall
                     )
@@ -795,25 +800,4 @@ private fun getInitials(name: String): String {
         parts.size == 1 -> parts.first().take(1).uppercase()
         else -> "${parts[0].take(1)}${parts[1].take(1)}".uppercase()
     }
-}
-
-private fun findDuplicateContacts(contacts: List<Contact>): List<Contact> {
-    if (contacts.isEmpty()) return emptyList()
-
-    val grouped = contacts.groupBy { contact ->
-        val normalizedPhone = normalizePhone(contact.phoneNumber)
-        when {
-            normalizedPhone != null -> "phone:$normalizedPhone"
-            !contact.email.isNullOrBlank() -> "email:${contact.email.trim().lowercase()}"
-            else -> "name:${contact.name.trim().lowercase()}"
-        }
-    }
-
-    return grouped.values.filter { it.size > 1 }.flatten()
-}
-
-private fun normalizePhone(phone: String?): String? {
-    if (phone.isNullOrBlank()) return null
-    val normalized = phone.filter { it.isDigit() }
-    return normalized.takeIf { it.length >= 7 }
 }

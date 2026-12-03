@@ -38,6 +38,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mea.contact_import_export.R
+import com.mea.contact_import_export.data.contacts.FileFormat
+import com.mea.contact_import_export.data.model.Contact
 import com.mea.contact_import_export.ui.components.PrimaryButton
 import com.mea.contact_import_export.ui.screens.home.ExportContactGroup
 
@@ -47,15 +49,22 @@ fun ExportScreen(
     showBackButton: Boolean = false,
     onBack: () -> Unit = {},
     defaultExportContactGroup: ExportContactGroup = ExportContactGroup.All,
-    allContactsCount: Int = 0,
-    selectedContactsCount: Int = 0,
-    onExportRequest: (group: ExportContactGroup, format: String) -> Unit = { _, _ -> }
+    allContacts: List<Contact> = emptyList(),
+    selectedContacts: List<Contact> = emptyList(),
+    onExportRequest: (contacts: List<Contact>, format: FileFormat) -> Unit = { _, _ -> }
 ) {
     var selectedFormat by rememberSaveable { mutableStateOf("vcf") }
-    var hasPhoneNumberOnly by rememberSaveable { mutableStateOf(true) }
+    var hasPhoneNumberOnly by rememberSaveable { mutableStateOf(false) }
     var selectedContactGroup by rememberSaveable(defaultExportContactGroup) {
         mutableStateOf(defaultExportContactGroup)
     }
+
+    fun filtered(contacts: List<Contact>) =
+        if (hasPhoneNumberOnly) contacts.filter { it.phones.isNotEmpty() } else contacts
+    val allFiltered = filtered(allContacts)
+    val selectedFiltered = filtered(selectedContacts)
+    val allContactsCount = allFiltered.size
+    val selectedContactsCount = selectedFiltered.size
 
     LaunchedEffect(selectedContactsCount) {
         if (selectedContactsCount == 0 && selectedContactGroup == ExportContactGroup.Selected) {
@@ -114,7 +123,12 @@ fun ExportScreen(
                 }
                 PrimaryButton(
                     text = stringResource(id = R.string.export_contacts_button),
-                    onClick = { onExportRequest(selectedContactGroup, selectedFormat) },
+                    onClick = {
+                        onExportRequest(
+                            if (selectedContactGroup == ExportContactGroup.All) allFiltered else selectedFiltered,
+                            if (selectedFormat == "csv") FileFormat.Csv else FileFormat.Vcf
+                        )
+                    },
                     enabled = canExport,
                 )
             }
@@ -126,10 +140,6 @@ fun ExportScreen(
                     shape = RoundedCornerShape(12.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White)
                 ) {
-                    FilterRow(
-                        title = stringResource(id = R.string.date_created),
-                        value = stringResource(id = R.string.all_time)
-                    )
                     Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
                         Text(
                             text = stringResource(id = R.string.contact_group),
@@ -181,41 +191,6 @@ fun ExportScreen(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun FilterRow(
-    title: String,
-    value: String
-) {
-    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Medium
-        )
-        Spacer(modifier = Modifier.height(6.dp))
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFFF5F8FC))
-                .padding(horizontal = 10.dp, vertical = 11.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = value,
-                style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF556172)
-            )
-            Text(
-                text = "v",
-                style = MaterialTheme.typography.labelLarge,
-                color = Color(0xFF97A3B6)
-            )
         }
     }
 }
