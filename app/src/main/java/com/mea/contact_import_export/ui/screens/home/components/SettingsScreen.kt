@@ -53,6 +53,7 @@ fun SettingsScreen(
     onBuyProClick: () -> Unit,
     onRestorePurchasesClick: () -> Unit,
     onRevenueCatIdClick: () -> Unit,
+    onBackupsClick: () -> Unit,
     showAdPrivacyOptions: Boolean,
     onAdPrivacyOptionsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
@@ -97,6 +98,21 @@ fun SettingsScreen(
                             }
                         )
                     }
+                }
+            }
+
+            item {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(20.dp),
+                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                ) {
+                    AboutRow(
+                        iconRes = R.drawable.ic_export_format_vcf,
+                        title = stringResource(id = R.string.backups_title),
+                        trailingText = null,
+                        onClick = onBackupsClick
+                    )
                 }
             }
 

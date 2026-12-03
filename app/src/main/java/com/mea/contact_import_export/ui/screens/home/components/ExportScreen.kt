@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -51,7 +52,7 @@ fun ExportScreen(
     defaultExportContactGroup: ExportContactGroup = ExportContactGroup.All,
     allContacts: List<Contact> = emptyList(),
     selectedContacts: List<Contact> = emptyList(),
-    onExportRequest: (contacts: List<Contact>, format: FileFormat) -> Unit = { _, _ -> }
+    onExportRequest: (contacts: List<Contact>, format: FileFormat, toDevice: Boolean) -> Unit = { _, _, _ -> }
 ) {
     var selectedFormat by rememberSaveable { mutableStateOf("vcf") }
     var hasPhoneNumberOnly by rememberSaveable { mutableStateOf(false) }
@@ -121,16 +122,25 @@ fun ExportScreen(
                     ExportContactGroup.All -> allContactsCount > 0
                     ExportContactGroup.Selected -> selectedContactsCount > 0
                 }
-                PrimaryButton(
-                    text = stringResource(id = R.string.export_contacts_button),
-                    onClick = {
-                        onExportRequest(
-                            if (selectedContactGroup == ExportContactGroup.All) allFiltered else selectedFiltered,
-                            if (selectedFormat == "csv") FileFormat.Csv else FileFormat.Vcf
-                        )
-                    },
-                    enabled = canExport,
+                fun request(toDevice: Boolean) = onExportRequest(
+                    if (selectedContactGroup == ExportContactGroup.All) allFiltered else selectedFiltered,
+                    if (selectedFormat == "csv") FileFormat.Csv else FileFormat.Vcf,
+                    toDevice
                 )
+                Column {
+                    PrimaryButton(
+                        text = stringResource(id = R.string.export_contacts_button),
+                        onClick = { request(false) },
+                        enabled = canExport,
+                    )
+                    TextButton(
+                        onClick = { request(true) },
+                        enabled = canExport,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(id = R.string.save_to_device))
+                    }
+                }
             }
 
             item { SectionHeading(title = stringResource(id = R.string.advanced_filters)) }

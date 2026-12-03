@@ -1,8 +1,10 @@
 package com.mea.contact_import_export.ui.screens.exportcontacts
 
 import android.content.Intent
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mea.contact_import_export.data.contacts.Backup
 import com.mea.contact_import_export.data.contacts.ContactFiles
 import com.mea.contact_import_export.data.contacts.ContactsRepository
 import com.mea.contact_import_export.data.contacts.FileFormat
@@ -99,6 +101,33 @@ class ExportContactsScreenViewModel @Inject constructor(
             _uiState.update { it.copy(selectedContacts = emptyList()) }
             reload()
             onResult(linked)
+        }
+    }
+
+    fun save(uri: Uri, contacts: List<Contact>, format: FileFormat, onResult: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            onResult(runCatching { files.save(uri, contacts, format) }.isSuccess)
+        }
+    }
+
+    private val _backups = MutableStateFlow<List<Backup>>(emptyList())
+    val backups: StateFlow<List<Backup>> = _backups.asStateFlow()
+
+    fun loadBackups() {
+        viewModelScope.launch {
+            _backups.value = runCatching { files.listBackups() }.getOrDefault(emptyList())
+        }
+    }
+
+    fun backupAll(onResult: (Boolean) -> Unit) {
+        viewModelScope.launch {
+            val result = runCatching {
+                val contacts = repository.loadContacts()
+                check(contacts.isNotEmpty())
+                files.backup(contacts)
+            }
+            loadBackups()
+            onResult(result.isSuccess)
         }
     }
 

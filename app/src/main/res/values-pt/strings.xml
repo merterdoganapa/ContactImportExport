@@ -111,4 +111,15 @@
     <string name="watch_ad">Ver anúncio</string>
     <string name="ad_not_completed">O anúncio não foi concluído.</string>
     <string name="ad_privacy_options">Opções de privacidade de anúncios</string>
+    <string name="country_code_label">Código do país (opcional)</string>
+    <string name="country_code_hint">Adicionado a números que começam com 0.</string>
+    <string name="save_to_device">Salvar no dispositivo</string>
+    <string name="file_saved">Arquivo salvo.</string>
+    <string name="backups_title">Backups</string>
+    <string name="auto_backup_title">Backup automático semanal</string>
+    <string name="auto_backup_description">Os backups ficam no dispositivo e são removidos ao desinstalar o app.</string>
+    <string name="backup_now">Fazer backup agora</string>
+    <string name="backup_created">Backup criado.</string>
+    <string name="backups_empty">Nenhum backup ainda.</string>
+    <string name="backup_contact_count">%1$d contatos · toque para restaurar</string>
 </resources>

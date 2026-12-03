@@ -111,4 +111,15 @@
     <string name="watch_ad">Reklamı izle</string>
     <string name="ad_not_completed">Reklam tamamlanmadı.</string>
     <string name="ad_privacy_options">Reklam gizlilik tercihleri</string>
+    <string name="country_code_label">Ülke kodu (isteğe bağlı)</string>
+    <string name="country_code_hint">0 ile başlayan numaralara eklenir.</string>
+    <string name="save_to_device">Cihaza kaydet</string>
+    <string name="file_saved">Dosya kaydedildi.</string>
+    <string name="backups_title">Yedekler</string>
+    <string name="auto_backup_title">Haftalık otomatik yedek</string>
+    <string name="auto_backup_description">Yedekler bu cihazda kalır ve uygulama kaldırılırsa silinir.</string>
+    <string name="backup_now">Şimdi yedekle</string>
+    <string name="backup_created">Yedek oluşturuldu.</string>
+    <string name="backups_empty">Henüz yedek yok.</string>
+    <string name="backup_contact_count">%1$d kişi · geri yüklemek için dokunun</string>
 </resources>

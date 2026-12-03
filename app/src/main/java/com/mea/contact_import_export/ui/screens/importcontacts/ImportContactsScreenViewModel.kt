@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mea.contact_import_export.data.contacts.ContactFiles
 import com.mea.contact_import_export.data.contacts.ContactsRepository
+import com.mea.contact_import_export.data.format.PhoneNumbers
 import com.mea.contact_import_export.data.model.Contact
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -17,7 +18,8 @@ import kotlinx.coroutines.launch
 data class ImportContactsUIState(
     val isWorking: Boolean = false,
     val preview: List<Contact> = emptyList(),
-    val selectedIds: Set<String> = emptySet()
+    val selectedIds: Set<String> = emptySet(),
+    val countryCode: String = ""
 ) {
     val selected: List<Contact> get() = preview.filter { it.id in selectedIds }
 }
@@ -60,8 +62,15 @@ class ImportContactsScreenViewModel @Inject constructor(
         }
     }
 
+    fun setCountryCode(value: String) {
+        _uiState.update { state ->
+            state.copy(countryCode = value.filter { it.isDigit() || it == '+' }.take(5))
+        }
+    }
+
     fun saveSelected(onResult: (saved: Int, total: Int) -> Unit) {
-        val selected = _uiState.value.selected
+        val countryCode = _uiState.value.countryCode
+        val selected = _uiState.value.selected.map { PhoneNumbers.clean(it, countryCode) }
         if (selected.isEmpty() || _uiState.value.isWorking) return
         _uiState.update { it.copy(isWorking = true) }
         viewModelScope.launch {

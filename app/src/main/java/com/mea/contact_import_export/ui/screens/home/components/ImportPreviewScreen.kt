@@ -10,6 +10,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -36,6 +39,7 @@ fun ImportPreviewScreen(
     onBack: () -> Unit,
     onToggle: (Contact) -> Unit,
     onSelectAll: (Boolean) -> Unit,
+    onCountryCodeChange: (String) -> Unit,
     onSave: () -> Unit
 ) {
     val selectedCount = state.selectedIds.size
@@ -65,6 +69,17 @@ fun ImportPreviewScreen(
                 .padding(paddingValues)
         ) {
             if (state.isWorking) LinearProgressIndicator(Modifier.fillMaxWidth())
+            OutlinedTextField(
+                value = state.countryCode,
+                onValueChange = onCountryCodeChange,
+                label = { Text(stringResource(R.string.country_code_label)) },
+                supportingText = { Text(stringResource(R.string.country_code_hint)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+            )
             TextButton(
                 onClick = { onSelectAll(!allSelected) },
                 enabled = state.preview.isNotEmpty(),

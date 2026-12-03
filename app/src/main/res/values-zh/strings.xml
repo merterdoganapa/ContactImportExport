@@ -111,4 +111,15 @@
     <string name="watch_ad">观看广告</string>
     <string name="ad_not_completed">广告未观看完毕。</string>
     <string name="ad_privacy_options">广告隐私选项</string>
+    <string name="country_code_label">国家代码（可选）</string>
+    <string name="country_code_hint">添加到以 0 开头的号码。</string>
+    <string name="save_to_device">保存到设备</string>
+    <string name="file_saved">文件已保存。</string>
+    <string name="backups_title">备份</string>
+    <string name="auto_backup_title">每周自动备份</string>
+    <string name="auto_backup_description">备份保存在本设备上，卸载应用后将被删除。</string>
+    <string name="backup_now">立即备份</string>
+    <string name="backup_created">备份已创建。</string>
+    <string name="backups_empty">暂无备份。</string>
+    <string name="backup_contact_count">%1$d 个联系人 · 点按恢复</string>
 </resources>

@@ -111,4 +111,15 @@
     <string name="watch_ad">مشاهدة الإعلان</string>
     <string name="ad_not_completed">لم يكتمل الإعلان.</string>
     <string name="ad_privacy_options">خيارات خصوصية الإعلانات</string>
+    <string name="country_code_label">رمز الدولة (اختياري)</string>
+    <string name="country_code_hint">يُضاف إلى الأرقام التي تبدأ بـ 0.</string>
+    <string name="save_to_device">حفظ على الجهاز</string>
+    <string name="file_saved">تم حفظ الملف.</string>
+    <string name="backups_title">النسخ الاحتياطية</string>
+    <string name="auto_backup_title">نسخ احتياطي أسبوعي تلقائي</string>
+    <string name="auto_backup_description">تبقى النسخ على هذا الجهاز وتُحذف عند إلغاء تثبيت التطبيق.</string>
+    <string name="backup_now">نسخ احتياطي الآن</string>
+    <string name="backup_created">تم إنشاء النسخة الاحتياطية.</string>
+    <string name="backups_empty">لا توجد نسخ احتياطية بعد.</string>
+    <string name="backup_contact_count">%1$d جهة اتصال · انقر للاستعادة</string>
 </resources>

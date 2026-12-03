@@ -111,4 +111,15 @@
     <string name="watch_ad">Werbung ansehen</string>
     <string name="ad_not_completed">Die Werbung wurde nicht vollständig angesehen.</string>
     <string name="ad_privacy_options">Datenschutzoptionen für Werbung</string>
+    <string name="country_code_label">Ländervorwahl (optional)</string>
+    <string name="country_code_hint">Wird Nummern hinzugefügt, die mit 0 beginnen.</string>
+    <string name="save_to_device">Auf dem Gerät speichern</string>
+    <string name="file_saved">Datei gespeichert.</string>
+    <string name="backups_title">Sicherungen</string>
+    <string name="auto_backup_title">Wöchentliche automatische Sicherung</string>
+    <string name="auto_backup_description">Sicherungen bleiben auf diesem Gerät und werden bei der Deinstallation entfernt.</string>
+    <string name="backup_now">Jetzt sichern</string>
+    <string name="backup_created">Sicherung erstellt.</string>
+    <string name="backups_empty">Noch keine Sicherungen.</string>
+    <string name="backup_contact_count">%1$d Kontakte · zum Wiederherstellen tippen</string>
 </resources>

@@ -109,4 +109,15 @@
     <string name="watch_ad">Watch ad</string>
     <string name="ad_not_completed">The ad was not completed.</string>
     <string name="ad_privacy_options">Ad privacy choices</string>
+    <string name="country_code_label">Country code (optional)</string>
+    <string name="country_code_hint">Added to numbers that start with 0.</string>
+    <string name="save_to_device">Save to device</string>
+    <string name="file_saved">File saved.</string>
+    <string name="backups_title">Backups</string>
+    <string name="auto_backup_title">Weekly automatic backup</string>
+    <string name="auto_backup_description">Backups stay on this device and are removed if the app is uninstalled.</string>
+    <string name="backup_now">Back up now</string>
+    <string name="backup_created">Backup created.</string>
+    <string name="backups_empty">No backups yet.</string>
+    <string name="backup_contact_count">%1$d contacts · tap to restore</string>
 </resources>

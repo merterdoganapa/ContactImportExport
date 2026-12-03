@@ -1,6 +1,7 @@
 package com.mea.contact_import_export
 
 import com.mea.contact_import_export.data.format.Csv
+import com.mea.contact_import_export.data.format.PhoneNumbers
 import com.mea.contact_import_export.data.format.VCard
 import com.mea.contact_import_export.data.model.Contact
 import org.junit.Assert.assertEquals
@@ -48,6 +49,15 @@ class FormatTest {
         val contact = VCard.parse(text).single()
         assertEquals("Şükrü", contact.name)
         assertEquals("222", contact.phoneNumber)
+    }
+
+    @Test
+    fun phoneCleanupAddsCountryCodeToNationalNumbersOnly() {
+        val contact = Contact(phones = listOf("0532 000 00 00", "+49 30 123456", "112", "-", "0049 30 1"))
+        assertEquals(
+            listOf("+905320000000", "+49 30 123456", "112", "0049 30 1"),
+            PhoneNumbers.clean(contact, "+90").phones
+        )
     }
 
     @Test

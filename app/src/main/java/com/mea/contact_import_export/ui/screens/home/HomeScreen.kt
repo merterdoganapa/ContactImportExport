@@ -38,6 +38,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.mea.contact_import_export.R
+import com.mea.contact_import_export.ui.screens.home.components.BackupsScreen
+import com.mea.contact_import_export.data.model.Contact
+import com.mea.contact_import_export.data.backup.AutoBackup
 import com.mea.contact_import_export.ui.screens.home.components.ImportPreviewScreen
 import com.mea.contact_import_export.ui.components.ConfirmDialog
 import com.mea.contact_import_export.data.contacts.FileFormat
@@ -57,6 +60,7 @@ import kotlinx.coroutines.launch
 
 private const val IMPORT_HISTORY_ROUTE = "import_history"
 private const val IMPORT_PREVIEW_ROUTE = "import_preview"
+private const val BACKUPS_ROUTE = "backups"
 
 private val IMPORT_MIME_TYPES = arrayOf(
     "text/x-vcard",
@@ -72,7 +76,9 @@ private enum class PermissionAction(vararg val required: String) {
     ImportPhone(Manifest.permission.READ_CONTACTS),
     SaveImport(Manifest.permission.WRITE_CONTACTS),
     Delete(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS),
-    Merge(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS);
+    Merge(Manifest.permission.READ_CONTACTS, Manifest.permission.WRITE_CONTACTS),
+    Backup(Manifest.permission.READ_CONTACTS),
+    AutoBackup(Manifest.permission.READ_CONTACTS);
 
     val permissions: Array<String> get() = arrayOf(*required)
 }
@@ -193,6 +199,42 @@ fun AppContent(
         }
     }
 
+    fun backupNow() {
+        exportContactsViewModel.backupAll { success ->
+            showMessage(
+                context.getString(if (success) R.string.backup_created else R.string.operation_failed)
+            )
+        }
+    }
+
+    fun enableAutoBackup() = AutoBackup.setEnabled(context, true)
+
+    var pendingSave by remember { mutableStateOf<Pair<List<Contact>, FileFormat>?>(null) }
+    fun onFileCreated(uri: Uri?) {
+        val request = pendingSave
+        pendingSave = null
+        if (uri == null || request == null) return
+        exportContactsViewModel.save(uri, request.first, request.second) { success ->
+            showMessage(context.getString(if (success) R.string.file_saved else R.string.operation_failed))
+        }
+    }
+    val createVcfLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(FileFormat.Vcf.mimeType), ::onFileCreated
+    )
+    val createCsvLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(FileFormat.Csv.mimeType), ::onFileCreated
+    )
+
+    fun openPreview(uri: Uri) {
+        importContactsViewModel.readFile(uri) { count ->
+            if (count == null || count == 0) {
+                showMessage(context.getString(R.string.file_no_contacts))
+            } else {
+                navController.navigate(IMPORT_PREVIEW_ROUTE) { launchSingleTop = true }
+            }
+        }
+    }
+
     fun runPermitted(action: PermissionAction) {
         when (action) {
             PermissionAction.None -> Unit
@@ -201,6 +243,8 @@ fun AppContent(
             PermissionAction.SaveImport -> afterAd(::saveImport)
             PermissionAction.Delete -> pendingDialog = PendingDialog.Delete
             PermissionAction.Merge -> pendingDialog = PendingDialog.Merge
+            PermissionAction.Backup -> backupNow()
+            PermissionAction.AutoBackup -> enableAutoBackup()
         }
     }
 
@@ -229,14 +273,7 @@ fun AppContent(
     val importFilePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
-        importContactsViewModel.readFile(uri) { count ->
-            if (count == null || count == 0) {
-                showMessage(context.getString(R.string.file_no_contacts))
-            } else {
-                navController.navigate(IMPORT_PREVIEW_ROUTE) { launchSingleTop = true }
-            }
-        }
+        if (uri != null) openPreview(uri)
     }
 
     LaunchedEffect(Unit) {
@@ -372,20 +409,43 @@ fun AppContent(
                     defaultExportContactGroup = defaultExportContactGroup,
                     allContacts = exportUiState.allContacts,
                     selectedContacts = exportUiState.selectedContacts,
-                    onExportRequest = { contacts, format ->
+                    onExportRequest = { contacts, format, toDevice ->
                         if (format == FileFormat.Csv && !premiumUiState.isProUser) {
                             showMessage(context.getString(R.string.csv_pro_required))
                         } else if (contacts.isEmpty()) {
                             showMessage(context.getString(R.string.no_contacts_to_export_now))
                         } else {
                             afterAd {
-                                exportContactsViewModel.share(contacts, format) { intent ->
-                                    if (intent == null) showMessage(context.getString(R.string.operation_failed))
-                                    else context.startActivity(intent)
+                                if (toDevice) {
+                                    pendingSave = contacts to format
+                                    val launcher =
+                                        if (format == FileFormat.Csv) createCsvLauncher else createVcfLauncher
+                                    launcher.launch("contacts.${format.extension}")
+                                } else {
+                                    exportContactsViewModel.share(contacts, format) { intent ->
+                                        if (intent == null) showMessage(context.getString(R.string.operation_failed))
+                                        else context.startActivity(intent)
+                                    }
                                 }
                             }
                         }
                     }
+                )
+            }
+            composable(BACKUPS_ROUTE) {
+                val backups by exportContactsViewModel.backups.collectAsState()
+                val autoBackup by remember { AutoBackup.isEnabled(context) }.collectAsState(initial = false)
+                LaunchedEffect(Unit) { exportContactsViewModel.loadBackups() }
+                BackupsScreen(
+                    backups = backups,
+                    autoBackupEnabled = autoBackup,
+                    onAutoBackupChange = { enabled ->
+                        if (enabled) withPermissions(PermissionAction.AutoBackup)
+                        else AutoBackup.setEnabled(context, false)
+                    },
+                    onBackupNow = { withPermissions(PermissionAction.Backup) },
+                    onRestore = { openPreview(it.uri) },
+                    onBack = { navController.popBackStack() }
                 )
             }
             composable(IMPORT_PREVIEW_ROUTE) {
@@ -394,6 +454,7 @@ fun AppContent(
                     onBack = { navController.popBackStack() },
                     onToggle = importContactsViewModel::toggle,
                     onSelectAll = importContactsViewModel::setAllSelected,
+                    onCountryCodeChange = importContactsViewModel::setCountryCode,
                     onSave = { withPermissions(PermissionAction.SaveImport) }
                 )
             }
@@ -446,6 +507,7 @@ fun AppContent(
                             }
                         }
                     },
+                    onBackupsClick = { navController.navigate(BACKUPS_ROUTE) { launchSingleTop = true } },
                     showAdPrivacyOptions = privacyOptionsRequired && !premiumUiState.isProUser,
                     onAdPrivacyOptionsClick = {
                         if (activity != null) adViewModel.ads.showPrivacyOptions(activity)

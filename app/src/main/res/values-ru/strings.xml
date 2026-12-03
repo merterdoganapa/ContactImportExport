@@ -111,4 +111,15 @@
     <string name="watch_ad">Смотреть рекламу</string>
     <string name="ad_not_completed">Реклама не досмотрена.</string>
     <string name="ad_privacy_options">Настройки конфиденциальности рекламы</string>
+    <string name="country_code_label">Код страны (необязательно)</string>
+    <string name="country_code_hint">Добавляется к номерам, начинающимся с 0.</string>
+    <string name="save_to_device">Сохранить на устройстве</string>
+    <string name="file_saved">Файл сохранён.</string>
+    <string name="backups_title">Резервные копии</string>
+    <string name="auto_backup_title">Еженедельное автокопирование</string>
+    <string name="auto_backup_description">Копии хранятся на устройстве и удаляются вместе с приложением.</string>
+    <string name="backup_now">Создать копию</string>
+    <string name="backup_created">Копия создана.</string>
+    <string name="backups_empty">Копий пока нет.</string>
+    <string name="backup_contact_count">Контактов: %1$d · нажмите для восстановления</string>
 </resources>

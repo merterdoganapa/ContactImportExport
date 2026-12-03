@@ -19,6 +19,8 @@ enum class FileFormat(val extension: String, val mimeType: String) {
     Csv("csv", "text/csv")
 }
 
+data class Backup(val uri: Uri, val timestampMillis: Long, val contactCount: Int)
+
 @Singleton
 class ContactFiles @Inject constructor(
     @ApplicationContext private val context: Context
@@ -46,6 +48,22 @@ class ContactFiles @Inject constructor(
             Intent.createChooser(send, null)
         }
 
+    suspend fun save(uri: Uri, contacts: List<Contact>, format: FileFormat) = withContext(Dispatchers.IO) {
+        val stream = context.contentResolver.openOutputStream(uri, "wt") ?: error("Cannot write the file")
+        stream.use { it.write(encode(contacts, format).toByteArray()) }
+    }
+
+    /** Newest first. */
+    suspend fun listBackups(): List<Backup> = withContext(Dispatchers.IO) {
+        backupDirectory().listFiles().orEmpty()
+            .mapNotNull { file ->
+                val time = file.name.removePrefix("backup_").removeSuffix(".vcf").toLongOrNull()
+                    ?: return@mapNotNull null
+                Backup(Uri.fromFile(file), time, VCard.parse(file.readText()).size)
+            }
+            .sortedByDescending { it.timestampMillis }
+    }
+
     /** Keeps a copy of contacts that are about to be changed. */
     suspend fun backup(contacts: List<Contact>): File = withContext(Dispatchers.IO) {
         val directory = backupDirectory().apply { mkdirs() }
@@ -58,7 +76,7 @@ class ContactFiles @Inject constructor(
         file
     }
 
-    fun backupDirectory(): File = File(context.filesDir, "backups")
+    private fun backupDirectory(): File = File(context.filesDir, "backups")
 
     private fun encode(contacts: List<Contact>, format: FileFormat): String = when (format) {
         FileFormat.Vcf -> VCard.write(contacts)

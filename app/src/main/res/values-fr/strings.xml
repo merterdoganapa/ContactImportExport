@@ -111,4 +111,15 @@
     <string name="watch_ad">Voir la publicité</string>
     <string name="ad_not_completed">La publicité n\'a pas été terminée.</string>
     <string name="ad_privacy_options">Choix de confidentialité publicitaire</string>
+    <string name="country_code_label">Indicatif pays (facultatif)</string>
+    <string name="country_code_hint">Ajouté aux numéros commençant par 0.</string>
+    <string name="save_to_device">Enregistrer sur l\'appareil</string>
+    <string name="file_saved">Fichier enregistré.</string>
+    <string name="backups_title">Sauvegardes</string>
+    <string name="auto_backup_title">Sauvegarde automatique hebdomadaire</string>
+    <string name="auto_backup_description">Les sauvegardes restent sur l\'appareil et sont supprimées à la désinstallation.</string>
+    <string name="backup_now">Sauvegarder maintenant</string>
+    <string name="backup_created">Sauvegarde créée.</string>
+    <string name="backups_empty">Aucune sauvegarde.</string>
+    <string name="backup_contact_count">%1$d contacts · touchez pour restaurer</string>
 </resources>
