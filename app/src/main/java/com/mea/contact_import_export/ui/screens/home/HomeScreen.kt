@@ -515,7 +515,7 @@ fun AppContent(
                     onPrivacyPolicyClick = {
                         val privacyIntent = Intent(
                             Intent.ACTION_VIEW,
-                            Uri.parse("https://www.freeprivacypolicy.com/live/670ba55d-53d1-457b-bc83-042bcfafd8f7")
+                            Uri.parse("https://merterdoganapa.com/contactimportexport/privacy/")
                         )
                         try {
                             context.startActivity(privacyIntent)
