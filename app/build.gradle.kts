@@ -15,8 +15,8 @@ android {
         applicationId = "com.mea.contact_import_export"
         minSdk = 28
         targetSdk = 36
-        versionCode = 22
-        versionName = "2.1"
+        versionCode = 23
+        versionName = "2.2"
         buildConfigField("String", "REVENUECAT_ENTITLEMENT_PRO_ID", "\"pro_entitlement\"")
         buildConfigField("String", "REVENUECAT_PRO_PRODUCT_ID", "\"pro\"")
 

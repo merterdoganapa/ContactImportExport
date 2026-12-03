@@ -93,6 +93,10 @@ fun ContactsScreen(
     val duplicateContacts = remember(contacts) { Duplicates.find(contacts).flatten() }
     val duplicateCount = duplicateContacts.size
     var showOnlyDuplicates by rememberSaveable { mutableStateOf(false) }
+    // The card that leaves this mode is hidden once no duplicates remain.
+    LaunchedEffect(duplicateCount) {
+        if (duplicateCount == 0) showOnlyDuplicates = false
+    }
 
     val sourceContacts = if (showOnlyDuplicates) duplicateContacts else contacts
     val filteredContacts = remember(sourceContacts, searchText) {
