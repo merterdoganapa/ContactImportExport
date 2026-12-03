@@ -83,7 +83,8 @@ private enum class PendingDialog { None, Delete, Merge }
 fun AppContent(
     importContactsViewModel: ImportContactsScreenViewModel = hiltViewModel(),
     exportContactsViewModel: ExportContactsScreenViewModel = hiltViewModel(),
-    premiumViewModel: PremiumViewModel = hiltViewModel()
+    premiumViewModel: PremiumViewModel = hiltViewModel(),
+    adViewModel: AdViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
     val clipboardManager = LocalClipboardManager.current
@@ -112,6 +113,8 @@ fun AppContent(
     var pendingPermissionAction by rememberSaveable { mutableStateOf(PermissionAction.None) }
     var pendingDialog by remember { mutableStateOf(PendingDialog.None) }
     val importUiState by importContactsViewModel.uiState.collectAsState()
+    val privacyOptionsRequired by adViewModel.ads.privacyOptionsRequired.collectAsState()
+    var actionBehindAd by remember { mutableStateOf<(() -> Unit)?>(null) }
 
     fun showMessage(message: String) {
         coroutineScope.launch { snackbarHostState.showSnackbar(message) }
@@ -126,6 +129,34 @@ fun AppContent(
         window.navigationBarColor = navigationBarColor.toArgb()
         controller.isAppearanceLightStatusBars = true
         controller.isAppearanceLightNavigationBars = true
+    }
+
+    /** Runs the action, first asking free users whether they want to watch an ad for it. */
+    fun afterAd(action: () -> Unit) {
+        if (activity != null && adViewModel.ads.shouldOfferAd()) actionBehindAd = action else action()
+    }
+
+    LaunchedEffect(Unit) {
+        if (activity != null) adViewModel.ads.start(activity)
+    }
+
+    actionBehindAd?.let { action ->
+        ConfirmDialog(
+            title = stringResource(R.string.ad_policy_title),
+            message = stringResource(R.string.ad_policy_message),
+            confirmLabel = stringResource(R.string.watch_ad),
+            onConfirm = {
+                actionBehindAd = null
+                if (activity != null) {
+                    adViewModel.ads.showRewardedAd(
+                        activity,
+                        onGranted = action,
+                        onNotEarned = { showMessage(context.getString(R.string.ad_not_completed)) }
+                    )
+                }
+            },
+            onDismiss = { actionBehindAd = null }
+        )
     }
 
     fun hasPermission(permission: String) =
@@ -167,7 +198,7 @@ fun AppContent(
             PermissionAction.None -> Unit
             PermissionAction.Sync -> exportContactsViewModel.loadContacts()
             PermissionAction.ImportPhone -> importFromPhone()
-            PermissionAction.SaveImport -> saveImport()
+            PermissionAction.SaveImport -> afterAd(::saveImport)
             PermissionAction.Delete -> pendingDialog = PendingDialog.Delete
             PermissionAction.Merge -> pendingDialog = PendingDialog.Merge
         }
@@ -347,9 +378,11 @@ fun AppContent(
                         } else if (contacts.isEmpty()) {
                             showMessage(context.getString(R.string.no_contacts_to_export_now))
                         } else {
-                            exportContactsViewModel.share(contacts, format) { intent ->
-                                if (intent == null) showMessage(context.getString(R.string.operation_failed))
-                                else context.startActivity(intent)
+                            afterAd {
+                                exportContactsViewModel.share(contacts, format) { intent ->
+                                    if (intent == null) showMessage(context.getString(R.string.operation_failed))
+                                    else context.startActivity(intent)
+                                }
                             }
                         }
                     }
@@ -377,6 +410,7 @@ fun AppContent(
                                     PurchaseResult.Success -> R.string.purchase_success
                                     PurchaseResult.AlreadyPro -> R.string.already_pro
                                     PurchaseResult.NotActive -> R.string.purchase_not_active
+                                    PurchaseResult.Cancelled -> R.string.purchase_cancelled
                                     is PurchaseResult.Error -> R.string.purchase_failed
                                 }
                                 coroutineScope.launch {
@@ -411,6 +445,10 @@ fun AppContent(
                                 )
                             }
                         }
+                    },
+                    showAdPrivacyOptions = privacyOptionsRequired && !premiumUiState.isProUser,
+                    onAdPrivacyOptionsClick = {
+                        if (activity != null) adViewModel.ads.showPrivacyOptions(activity)
                     },
                     onPrivacyPolicyClick = {
                         val privacyIntent = Intent(
@@ -448,7 +486,7 @@ fun AppContent(
                         try {
                             context.startActivity(marketIntent)
                         } catch (_: ActivityNotFoundException) {
-                            context.startActivity(webIntent)
+                            runCatching { context.startActivity(webIntent) }
                         }
                     }
                 )

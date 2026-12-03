@@ -53,6 +53,8 @@ fun SettingsScreen(
     onBuyProClick: () -> Unit,
     onRestorePurchasesClick: () -> Unit,
     onRevenueCatIdClick: () -> Unit,
+    showAdPrivacyOptions: Boolean,
+    onAdPrivacyOptionsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
     onContactUsClick: () -> Unit,
     onRateUsClick: () -> Unit
@@ -133,6 +135,15 @@ fun SettingsScreen(
                         trailingText = null,
                         onClick = onPrivacyPolicyClick
                     )
+                    if (showAdPrivacyOptions) {
+                        HorizontalDivider(color = Color(0xFFE8EDF4))
+                        AboutRow(
+                            iconRes = R.drawable.ic_about_policy,
+                            title = stringResource(id = R.string.ad_privacy_options),
+                            trailingText = null,
+                            onClick = onAdPrivacyOptionsClick
+                        )
+                    }
                 }
             }
 

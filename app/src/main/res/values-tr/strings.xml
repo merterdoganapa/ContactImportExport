@@ -21,7 +21,7 @@
     <string name="add_contacts_failed">Kişiler eklenirken hata oluştu</string>
     <string name="add_contacts_success">Kişiler başarıyla eklendi</string>
     <string name="ad_policy_title">Bilgi</string>
-    <string name="ad_policy_message">Devam etmek için bir reklam izlemeniz gerekiyor.</string>
+    <string name="ad_policy_message">Devam etmek için kısa bir reklam izleyin veya reklamları kaldırmak için Pro\'ya geçin.</string>
     <string name="ad_policy_dont_show_again">Bu mesajı bir daha gösterme</string>
     <string name="ok">Tamam</string>
     <string name="cancel">İptal</string>
@@ -155,4 +155,7 @@
     <string name="merge_confirm_message">%1$d kişi %2$d kişi olarak birleştirilecek. Daha sonra rehber uygulamasından ayırabilirsiniz.</string>
     <string name="contacts_merged_count">%1$d kişi birleştirildi.</string>
     <string name="work_tag">İŞ</string>
+    <string name="watch_ad">Reklamı izle</string>
+    <string name="ad_not_completed">Reklam tamamlanmadı.</string>
+    <string name="ad_privacy_options">Reklam gizlilik tercihleri</string>
 </resources>

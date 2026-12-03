@@ -21,7 +21,7 @@
     <string name="add_contacts_failed">Erreur lors de l\'ajout des contacts</string>
     <string name="add_contacts_success">Contacts ajoutés avec succès</string>
     <string name="ad_policy_title">Politique publicitaire Google</string>
-    <string name="ad_policy_message">Pour continuer, veuillez lire et accepter notre politique publicitaire Google. Vous pouvez voir des publicités dans le cadre des fonctionnalités de cette application.</string>
+    <string name="ad_policy_message">Regardez une courte publicité pour continuer, ou passez à Pro pour les supprimer.</string>
     <string name="ad_policy_dont_show_again">Ne plus afficher</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
@@ -155,4 +155,7 @@
     <string name="merge_confirm_message">%1$d contacts seront associés en %2$d. Vous pourrez les dissocier dans l\'application Contacts.</string>
     <string name="contacts_merged_count">%1$d contact(s) fusionnés.</string>
     <string name="work_tag">TRAVAIL</string>
+    <string name="watch_ad">Voir la publicité</string>
+    <string name="ad_not_completed">La publicité n\'a pas été terminée.</string>
+    <string name="ad_privacy_options">Choix de confidentialité publicitaire</string>
 </resources>

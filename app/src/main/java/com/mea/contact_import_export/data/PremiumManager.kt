@@ -65,11 +65,12 @@ class PremiumManager @Inject constructor(
                     }
 
                     override fun onError(error: PurchasesError) {
+                        Log.w(TAG, "Restore failed: ${error.message}")
                         if (continuation.isActive) continuation.resume(null)
                     }
                 }
             )
-        } ?: return RestoreResult.NotFound
+        } ?: return RestoreResult.Error("Restore failed")
 
         updateProState(customerInfo)
         return if (_isProUser.value) RestoreResult.Success else RestoreResult.NotFound
@@ -128,6 +129,7 @@ sealed interface PurchaseResult {
     data object Success : PurchaseResult
     data object AlreadyPro : PurchaseResult
     data object NotActive : PurchaseResult
+    data object Cancelled : PurchaseResult
     data class Error(val message: String? = null) : PurchaseResult
 }
 

@@ -21,7 +21,7 @@
     <string name="add_contacts_failed">فشل في إضافة جهات الاتصال</string>
     <string name="add_contacts_success">تم إضافة جهات الاتصال بنجاح</string>
     <string name="ad_policy_title">تنبيه</string>
-    <string name="ad_policy_message">للمتابعة، يجب عليك مشاهدة إعلان.</string>
+    <string name="ad_policy_message">شاهد إعلانًا قصيرًا للمتابعة، أو قم بالترقية إلى Pro لإزالة الإعلانات.</string>
     <string name="ad_policy_dont_show_again">عدم عرض هذه الرسالة مرة أخرى</string>
     <string name="ok">موافق</string>
     <string name="cancel">إلغاء</string>
@@ -114,7 +114,7 @@
     <string name="settings_app_version">إصدار التطبيق</string>
     <string name="settings_app_version_value">v%1$s (Build %2$d)</string>
     <string name="purchase_success">اكتملت عملية الشراء. Pro مفعل الآن.</string>
-    <string name="purchase_cancelled">تم إلغاء عملية الشراء.</string>
+    <string name="purchase_cancelled">تم إلغاء الشراء.</string>
     <string name="purchase_not_active">اكتملت عملية الشراء ولكن Pro ليس مفعلًا بعد.</string>
     <string name="purchase_failed">فشلت عملية الشراء. يُرجى المحاولة مرة أخرى.</string>
     <string name="already_pro">Pro مفعل بالفعل على هذا الحساب.</string>
@@ -155,4 +155,7 @@
     <string name="merge_confirm_message">سيتم ربط %1$d من جهات الاتصال في %2$d. يمكنك فك الربط لاحقًا من تطبيق جهات الاتصال.</string>
     <string name="contacts_merged_count">تم دمج %1$d.</string>
     <string name="work_tag">عمل</string>
+    <string name="watch_ad">مشاهدة الإعلان</string>
+    <string name="ad_not_completed">لم يكتمل الإعلان.</string>
+    <string name="ad_privacy_options">خيارات خصوصية الإعلانات</string>
 </resources>

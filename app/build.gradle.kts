@@ -112,6 +112,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     implementation(libs.play.services.ads)
+    implementation(libs.user.messaging.platform)
     implementation(libs.revenuecat.purchases)
 
 }

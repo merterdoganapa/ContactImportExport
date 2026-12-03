@@ -8,63 +8,79 @@ import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.MobileAds
-import com.google.android.gms.ads.OnUserEarnedRewardListener
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.google.android.ump.ConsentInformation
+import com.google.android.ump.ConsentRequestParameters
+import com.google.android.ump.UserMessagingPlatform
 import com.mea.contact_import_export.BuildConfig
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 @Singleton
 class AdManager @Inject constructor(
     @ApplicationContext private val context: Context,
     private val premiumManager: PremiumManager
 ) {
+    private val consentInformation = UserMessagingPlatform.getConsentInformation(context)
     private var rewardedAd: RewardedAd? = null
     private var isLoading = false
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private var isInitialized = false
 
-    init {
-        scope.launch {
-            premiumManager.isProUser.collect { isPro ->
-                if (isPro) {
-                    rewardedAd = null
-                    isLoading = false
-                } else {
-                    MobileAds.initialize(context)
-                    loadRewardedAd()
+    private val _privacyOptionsRequired = MutableStateFlow(false)
+    val privacyOptionsRequired: StateFlow<Boolean> = _privacyOptionsRequired.asStateFlow()
+
+    /** Asks for ad consent where the law requires it, then starts loading ads. */
+    fun start(activity: Activity) {
+        if (premiumManager.isProUser.value) return
+        consentInformation.requestConsentInfoUpdate(
+            activity,
+            ConsentRequestParameters.Builder().build(),
+            {
+                UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) { error ->
+                    if (error != null) Log.w(TAG, "Consent form error: ${error.message}")
+                    onConsentChanged()
                 }
-            }
+            },
+            { error -> Log.w(TAG, "Consent update failed: ${error.message}") }
+        )
+        // Consent from an earlier session can be used right away.
+        onConsentChanged()
+    }
+
+    fun showPrivacyOptions(activity: Activity) {
+        UserMessagingPlatform.showPrivacyOptionsForm(activity) { onConsentChanged() }
+    }
+
+    private fun onConsentChanged() {
+        _privacyOptionsRequired.value = consentInformation.privacyOptionsRequirementStatus ==
+                ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+        if (!consentInformation.canRequestAds()) return
+        if (!isInitialized) {
+            isInitialized = true
+            MobileAds.initialize(context)
         }
+        loadRewardedAd()
     }
 
     private fun loadRewardedAd() {
-        if (isLoading) return
-
+        if (isLoading || rewardedAd != null || !consentInformation.canRequestAds()) return
         isLoading = true
-        val adRequest = AdRequest.Builder().build()
-
-        val adUnitId = BuildConfig.REWARDED_AD_UNIT_ID
-
         RewardedAd.load(
             context,
-            adUnitId,
-            adRequest,
+            BuildConfig.REWARDED_AD_UNIT_ID,
+            AdRequest.Builder().build(),
             object : RewardedAdLoadCallback() {
                 override fun onAdFailedToLoad(adError: LoadAdError) {
                     Log.d(TAG, "Ad failed to load: $adError")
-                    rewardedAd = null
                     isLoading = false
                 }
 
                 override fun onAdLoaded(ad: RewardedAd) {
-                    Log.d(TAG, "Ad was loaded.")
                     rewardedAd = ad
                     isLoading = false
                 }
@@ -72,64 +88,41 @@ class AdManager @Inject constructor(
         )
     }
 
-    fun showRewardedAd(
-        activity: Activity,
-        onRewarded: () -> Unit,
-        onAdClosed: () -> Unit,
-        onAdFailedToShow: () -> Unit
-    ) {
-        if (premiumManager.isProUser.value) {
-            onRewarded()
-            onAdClosed()
+    /** True when an action should first offer the rewarded ad to the user. */
+    fun shouldOfferAd(): Boolean {
+        if (premiumManager.isProUser.value) return false
+        if (rewardedAd == null) loadRewardedAd()
+        return rewardedAd != null
+    }
+
+    /**
+     * Shows the rewarded ad. [onGranted] runs after the ad closes if the reward was earned,
+     * or if the ad could not be shown. Otherwise [onNotEarned] runs.
+     */
+    fun showRewardedAd(activity: Activity, onGranted: () -> Unit, onNotEarned: () -> Unit) {
+        val ad = rewardedAd
+        if (premiumManager.isProUser.value || ad == null) {
+            onGranted()
             return
         }
-
-        val rewardedAd = this.rewardedAd
-
-        if (rewardedAd == null) {
-            Log.d(TAG, "The rewarded ad wasn't ready yet.")
-            onAdFailedToShow()
-            loadRewardedAd() // Try to load a new ad
-            return
-        }
-
-        rewardedAd.fullScreenContentCallback = object : FullScreenContentCallback() {
+        rewardedAd = null
+        var earned = false
+        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
-                Log.d(TAG, "Ad was dismissed.")
-                this@AdManager.rewardedAd = null
-                loadRewardedAd() // Load the next rewarded ad
-                onAdClosed()
+                loadRewardedAd()
+                if (earned) onGranted() else onNotEarned()
             }
 
             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                 Log.d(TAG, "Ad failed to show: $adError")
-                this@AdManager.rewardedAd = null
-                onAdFailedToShow()
-                loadRewardedAd() // Try to load a new ad
-            }
-
-            override fun onAdShowedFullScreenContent() {
-                Log.d(TAG, "Ad showed fullscreen content.")
+                loadRewardedAd()
+                onGranted()
             }
         }
-
-        rewardedAd.show(
-            activity,
-            OnUserEarnedRewardListener { rewardItem ->
-                val rewardAmount = rewardItem.amount
-                val rewardType = rewardItem.type
-                Log.d(TAG, "User earned reward: $rewardAmount $rewardType")
-                onRewarded()
-            }
-        )
+        ad.show(activity) { earned = true }
     }
 
-    fun isRewardedAdAvailable(): Boolean {
-        if (premiumManager.isProUser.value) return true
-        return rewardedAd != null
-    }
-
-    companion object {
-        private const val TAG = "AdManager"
+    private companion object {
+        const val TAG = "AdManager"
     }
 }

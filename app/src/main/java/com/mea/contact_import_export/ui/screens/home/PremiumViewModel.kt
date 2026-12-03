@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.mea.contact_import_export.data.PremiumManager
 import com.mea.contact_import_export.data.PurchaseResult
 import com.mea.contact_import_export.data.RestoreResult
+import com.revenuecat.purchases.PurchasesTransactionException
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,6 +55,8 @@ class PremiumViewModel @Inject constructor(
                     val isActive = premiumManager.purchaseRemoveAds(activity)
                     if (isActive) PurchaseResult.Success else PurchaseResult.NotActive
                 }
+            } catch (e: PurchasesTransactionException) {
+                if (e.userCancelled) PurchaseResult.Cancelled else PurchaseResult.Error(e.message)
             } catch (e: Exception) {
                 PurchaseResult.Error(e.message)
             }

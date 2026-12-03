@@ -21,7 +21,7 @@
     <string name="add_contacts_failed">Ошибка добавления контактов</string>
     <string name="add_contacts_success">Контакты успешно добавлены</string>
     <string name="ad_policy_title">Внимание</string>
-    <string name="ad_policy_message">Чтобы продолжить, вам нужно посмотреть рекламу.</string>
+    <string name="ad_policy_message">Посмотрите короткую рекламу, чтобы продолжить, или перейдите на Pro без рекламы.</string>
     <string name="ad_policy_dont_show_again">Больше не показывать это сообщение</string>
     <string name="ad_policy_menu_toggle">Не показывать рекламный диалог</string>
     <string name="ok">ОК</string>
@@ -155,4 +155,7 @@
     <string name="merge_confirm_message">Контакты (%1$d) будут объединены в %2$d. Их можно разделить в приложении «Контакты».</string>
     <string name="contacts_merged_count">Объединено: %1$d.</string>
     <string name="work_tag">РАБОТА</string>
+    <string name="watch_ad">Смотреть рекламу</string>
+    <string name="ad_not_completed">Реклама не досмотрена.</string>
+    <string name="ad_privacy_options">Настройки конфиденциальности рекламы</string>
 </resources>

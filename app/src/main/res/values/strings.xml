@@ -20,7 +20,7 @@
     <string name="add_contacts_failed">Error adding contacts</string>
     <string name="add_contacts_success">Contacts added successfully</string>
     <string name="ad_policy_title">Notice</string>
-    <string name="ad_policy_message">To continue, you need to watch an ad.</string>
+    <string name="ad_policy_message">Watch a short ad to continue, or upgrade to Pro to remove ads.</string>
     <string name="ad_policy_dont_show_again">Don\'t show this message again</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
@@ -153,4 +153,7 @@
     <string name="merge_confirm_message">%1$d contacts will be linked into %2$d contact(s). You can unlink them later in your contacts app.</string>
     <string name="contacts_merged_count">%1$d contact(s) merged.</string>
     <string name="work_tag">WORK</string>
+    <string name="watch_ad">Watch ad</string>
+    <string name="ad_not_completed">The ad was not completed.</string>
+    <string name="ad_privacy_options">Ad privacy choices</string>
 </resources>

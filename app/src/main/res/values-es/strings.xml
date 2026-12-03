@@ -21,7 +21,7 @@
     <string name="add_contacts_failed">Error al agregar contactos</string>
     <string name="add_contacts_success">Contactos añadidos con éxito</string>
     <string name="ad_policy_title">Política de anuncios de Google</string>
-    <string name="ad_policy_message">Para continuar, revise y acepte nuestra política de anuncios de Google. Puede ver anuncios como parte de la funcionalidad de esta aplicación.</string>
+    <string name="ad_policy_message">Mira un anuncio breve para continuar o pásate a Pro para quitar los anuncios.</string>
     <string name="ad_policy_dont_show_again">No mostrar de nuevo</string>
     <string name="ok">Aceptar</string>
     <string name="cancel">Cancelar</string>
@@ -155,4 +155,7 @@
     <string name="merge_confirm_message">%1$d contactos se vincularán en %2$d. Puedes separarlos luego en tu app de contactos.</string>
     <string name="contacts_merged_count">%1$d contacto(s) combinados.</string>
     <string name="work_tag">TRABAJO</string>
+    <string name="watch_ad">Ver anuncio</string>
+    <string name="ad_not_completed">No se completó el anuncio.</string>
+    <string name="ad_privacy_options">Opciones de privacidad de anuncios</string>
 </resources>

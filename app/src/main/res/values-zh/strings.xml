@@ -21,7 +21,7 @@
     <string name="add_contacts_failed">添加联系人时出错</string>
     <string name="add_contacts_success">联系人添加成功</string>
     <string name="ad_policy_title">提示</string>
-    <string name="ad_policy_message">要继续，您需要观看一个广告。</string>
+    <string name="ad_policy_message">观看一段短广告以继续，或升级到 Pro 去除广告。</string>
     <string name="ad_policy_dont_show_again">不再显示此消息</string>
     <string name="ok">确定</string>
     <string name="cancel">取消</string>
@@ -155,4 +155,7 @@
     <string name="merge_confirm_message">将把 %1$d 个联系人合并为 %2$d 个。之后可在通讯录应用中取消关联。</string>
     <string name="contacts_merged_count">已合并 %1$d 个联系人。</string>
     <string name="work_tag">工作</string>
+    <string name="watch_ad">观看广告</string>
+    <string name="ad_not_completed">广告未观看完毕。</string>
+    <string name="ad_privacy_options">广告隐私选项</string>
 </resources>

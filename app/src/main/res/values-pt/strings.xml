@@ -21,7 +21,7 @@
     <string name="add_contacts_failed">Erro ao adicionar contatos</string>
     <string name="add_contacts_success">Contatos adicionados com sucesso</string>
     <string name="ad_policy_title">Aviso</string>
-    <string name="ad_policy_message">Para continuar, você precisa assistir a um anúncio.</string>
+    <string name="ad_policy_message">Assista a um anúncio curto para continuar ou assine o Pro para removê-los.</string>
     <string name="ad_policy_dont_show_again">Não mostrar esta mensagem novamente</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancelar</string>
@@ -155,4 +155,7 @@
     <string name="merge_confirm_message">%1$d contatos serão vinculados em %2$d. Você pode desvincular depois no app de contatos.</string>
     <string name="contacts_merged_count">%1$d contato(s) mesclados.</string>
     <string name="work_tag">TRABALHO</string>
+    <string name="watch_ad">Ver anúncio</string>
+    <string name="ad_not_completed">O anúncio não foi concluído.</string>
+    <string name="ad_privacy_options">Opções de privacidade de anúncios</string>
 </resources>
