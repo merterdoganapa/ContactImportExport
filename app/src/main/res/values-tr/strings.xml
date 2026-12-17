@@ -122,4 +122,6 @@
     <string name="backup_created">Yedek oluşturuldu.</string>
     <string name="backups_empty">Henüz yedek yok.</string>
     <string name="backup_contact_count">%1$d kişi · geri yüklemek için dokunun</string>
+    <string name="settings_dark_mode">Karanlık mod</string>
+    <string name="loading_contacts">Kişiler yükleniyor…</string>
 </resources>

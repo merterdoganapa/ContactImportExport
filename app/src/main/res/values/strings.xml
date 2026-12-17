@@ -120,4 +120,6 @@
     <string name="backup_created">Backup created.</string>
     <string name="backups_empty">No backups yet.</string>
     <string name="backup_contact_count">%1$d contacts · tap to restore</string>
+    <string name="settings_dark_mode">Dark mode</string>
+    <string name="loading_contacts">Loading contacts…</string>
 </resources>

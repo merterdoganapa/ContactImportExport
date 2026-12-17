@@ -9,13 +9,22 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
+    primary = Color(0xFF4F86C6),
     secondary = PurpleGrey80,
-    tertiary = Pink80
+    tertiary = Pink80,
+    onPrimary = Color.White,
+    background = Color(0xFF0E1319),
+    surface = Color(0xFF1B222C),
+    surfaceVariant = Color(0xFF252C37),
+    onBackground = Color(0xFFE6EAF0),
+    onSurface = Color(0xFFE6EAF0),
+    onSurfaceVariant = Color(0xFFB4BDCA),
+    outline = Color(0xFF3A4350)
 )
 
 private val LightColorScheme = lightColorScheme(
@@ -48,9 +57,11 @@ fun ContactImportExportTheme(
         else -> LightColorScheme
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+    CompositionLocalProvider(LocalDarkTheme provides darkTheme) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            content = content
+        )
+    }
 }

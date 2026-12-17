@@ -1,5 +1,9 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import androidx.compose.material3.HorizontalDivider
+import com.mea.contact_import_export.ui.theme.AppColors
+
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,19 +16,21 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -75,7 +81,7 @@ fun ExportScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = Color(0xFFF3F5F8),
+        containerColor = AppColors.themed(0xFFF3F5F8, 0xFF0E1319),
         topBar = {
             ScreenTopBar(
                 title = stringResource(id = R.string.export_contacts_header),
@@ -97,7 +103,7 @@ fun ExportScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         SelectableOptionRow(
                             iconRes = R.drawable.ic_export_format_vcf,
-                            iconBackground = Color(0xFFE4EEFF),
+                            iconBackground = AppColors.themed(0xFFE4EEFF, 0xFF1F3350),
                             title = stringResource(id = R.string.export_to_vcf),
                             subtitle = stringResource(id = R.string.standard_contact_format),
                             isSelected = selectedFormat == "vcf",
@@ -106,7 +112,7 @@ fun ExportScreen(
                         )
                         SelectableOptionRow(
                             iconRes = R.drawable.ic_export_format_csv,
-                            iconBackground = Color(0xFFFFEFC8),
+                            iconBackground = AppColors.themed(0xFFFFEFC8, 0xFF3D3320),
                             title = stringResource(id = R.string.export_to_csv),
                             subtitle = stringResource(id = R.string.spreadsheet_compatible),
                             isSelected = selectedFormat == "csv",
@@ -133,12 +139,18 @@ fun ExportScreen(
                         onClick = { request(false) },
                         enabled = canExport,
                     )
-                    TextButton(
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedButton(
                         onClick = { request(true) },
                         enabled = canExport,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 52.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary),
+                        border = BorderStroke(1.5.dp, AppColors.themed(0xFFAED3FF, 0xFF3B6AA8))
                     ) {
-                        Text(stringResource(id = R.string.save_to_device))
+                        Text(text = stringResource(id = R.string.save_to_device), fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -148,38 +160,43 @@ fun ExportScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                    colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                 ) {
-                    Column(modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                    Column(modifier = Modifier.padding(14.dp)) {
                         Text(
                             text = stringResource(id = R.string.contact_group),
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.Medium
                         )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        ContactGroupOptionRow(
-                            title = stringResource(
-                                id = R.string.all_contacts_count_dynamic,
-                                allContactsCount
-                            ),
-                            selected = selectedContactGroup == ExportContactGroup.All,
-                            onClick = { selectedContactGroup = ExportContactGroup.All }
-                        )
-                        Spacer(modifier = Modifier.height(6.dp))
-                        ContactGroupOptionRow(
-                            title = stringResource(
-                                id = R.string.selected_contacts_count_dynamic,
-                                selectedContactsCount
-                            ),
-                            selected = selectedContactGroup == ExportContactGroup.Selected,
-                            enabled = selectedContactsCount > 0,
-                            onClick = { selectedContactGroup = ExportContactGroup.Selected }
-                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(AppColors.themed(0xFFF1F5F9, 0xFF252C37))
+                                .padding(4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            GroupSegment(
+                                modifier = Modifier.weight(1f),
+                                title = stringResource(id = R.string.all_contacts_count_dynamic, allContactsCount),
+                                selected = selectedContactGroup == ExportContactGroup.All,
+                                onClick = { selectedContactGroup = ExportContactGroup.All }
+                            )
+                            GroupSegment(
+                                modifier = Modifier.weight(1f),
+                                title = stringResource(id = R.string.selected_contacts_count_dynamic, selectedContactsCount),
+                                selected = selectedContactGroup == ExportContactGroup.Selected,
+                                enabled = selectedContactsCount > 0,
+                                onClick = { selectedContactGroup = ExportContactGroup.Selected }
+                            )
+                        }
                     }
+                    HorizontalDivider(color = AppColors.themed(0xFFE8EDF4, 0xFF2A323E))
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 12.dp),
+                            .padding(horizontal = 14.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
@@ -191,7 +208,7 @@ fun ExportScreen(
                             Text(
                                 text = stringResource(id = R.string.only_contacts_with_digits),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = Color(0xFF7A8593)
+                                color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
                             )
                         }
                         Switch(
@@ -206,57 +223,30 @@ fun ExportScreen(
 }
 
 @Composable
-private fun ContactGroupOptionRow(
+private fun GroupSegment(
     title: String,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(if (selected) Color(0xFFEAF3FF) else Color(0xFFF5F8FC))
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(9.dp))
+            .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent)
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 11.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
+            .padding(vertical = 10.dp),
+        contentAlignment = Alignment.Center
     ) {
         Text(
             text = title,
             style = MaterialTheme.typography.bodySmall,
-            color = if (enabled) Color(0xFF556172) else Color(0xFF97A3B6)
-        )
-        Box(
-            modifier = Modifier
-                .size(24.dp)
-                .clip(CircleShape)
-                .background(
-                    when {
-                        !enabled -> Color(0xFFF2F4F7)
-                        selected -> Color(0xFF1F86FF)
-                        else -> Color.White
-                    }
-                )
-                .border(
-                    width = 1.5.dp,
-                    color = when {
-                        !enabled -> Color(0xFFD0D5DD)
-                        selected -> Color(0xFF1F86FF)
-                        else -> Color(0xFFAED3FF)
-                    },
-                    shape = CircleShape
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            if (selected) {
-                Box(
-                    modifier = Modifier
-                        .size(8.dp)
-                        .clip(CircleShape)
-                        .background(Color.White)
-                )
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            color = when {
+                selected -> Color.White
+                enabled -> AppColors.themed(0xFF556172, 0xFFB4BDCA)
+                else -> AppColors.themed(0xFF97A3B6, 0xFF6B7686)
             }
-        }
+        )
     }
 }

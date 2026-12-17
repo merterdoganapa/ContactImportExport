@@ -1,5 +1,7 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -41,7 +43,7 @@ fun ScreenTopBar(
         Column(
             modifier = modifier
                 .fillMaxWidth()
-                .background(Color.White)
+                .background(AppColors.surface)
         ) {
             Row(
                 modifier = Modifier
@@ -66,7 +68,7 @@ fun ScreenTopBar(
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF111827)
+                    color = AppColors.themed(0xFF111827, 0xFFF1F4F8)
                 )
 
                 Row(
@@ -80,7 +82,7 @@ fun ScreenTopBar(
 
             HorizontalDivider(
                 modifier = Modifier,
-                color = Color(0xFFDCE4EE),
+                color = AppColors.themed(0xFFDCE4EE, 0xFF2A323E),
                 thickness = 1.dp
             )
         }

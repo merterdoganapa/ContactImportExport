@@ -122,4 +122,6 @@
     <string name="backup_created">تم إنشاء النسخة الاحتياطية.</string>
     <string name="backups_empty">لا توجد نسخ احتياطية بعد.</string>
     <string name="backup_contact_count">%1$d جهة اتصال · انقر للاستعادة</string>
+    <string name="settings_dark_mode">الوضع الداكن</string>
+    <string name="loading_contacts">جارٍ تحميل جهات الاتصال…</string>
 </resources>

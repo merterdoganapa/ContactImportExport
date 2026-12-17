@@ -1,5 +1,7 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -42,6 +44,6 @@ fun SectionHeading(
             fontWeight = FontWeight.Bold,
             letterSpacing = 0.6.sp
         ),
-        color = Color(0xFF7A8593)
+        color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
     )
 }

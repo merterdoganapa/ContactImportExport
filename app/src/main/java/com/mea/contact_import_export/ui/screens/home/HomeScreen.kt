@@ -1,5 +1,9 @@
 package com.mea.contact_import_export.ui.screens.home
 
+import com.mea.contact_import_export.data.ThemeSettings
+import com.mea.contact_import_export.ui.theme.AppColors
+import com.mea.contact_import_export.ui.theme.LocalDarkTheme
+
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -106,13 +110,15 @@ fun AppContent(
             MainTab.Import.route,
             MainTab.Export.route,
             MainTab.Settings.route,
-            IMPORT_HISTORY_ROUTE
+            IMPORT_HISTORY_ROUTE,
+            BACKUPS_ROUTE,
+            IMPORT_PREVIEW_ROUTE
         )
     }
     val selectedMainTab = MainTab.fromRoute(currentRoute)
     val showBottomBar = selectedMainTab != null
-    val systemBarColor = if (currentRoute in titleBarRoutes) Color.White else Color(0xFFF3F5F8)
-    val navigationBarColor = if (showBottomBar) Color.White else Color(0xFFF3F5F8)
+    val systemBarColor = if (currentRoute in titleBarRoutes) AppColors.surface else AppColors.themed(0xFFF3F5F8, 0xFF0E1319)
+    val navigationBarColor = if (showBottomBar) AppColors.surface else AppColors.themed(0xFFF3F5F8, 0xFF0E1319)
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
     var isPhoneImporting by remember { mutableStateOf(false) }
@@ -128,13 +134,14 @@ fun AppContent(
 
     var defaultExportContactGroup by rememberSaveable { mutableStateOf(ExportContactGroup.All) }
 
+    val darkTheme = LocalDarkTheme.current
     SideEffect {
         val window = activity?.window ?: return@SideEffect
         val controller = WindowInsetsControllerCompat(window, window.decorView)
         window.statusBarColor = systemBarColor.toArgb()
         window.navigationBarColor = navigationBarColor.toArgb()
-        controller.isAppearanceLightStatusBars = true
-        controller.isAppearanceLightNavigationBars = true
+        controller.isAppearanceLightStatusBars = !darkTheme
+        controller.isAppearanceLightNavigationBars = !darkTheme
     }
 
     /** Runs the action, first asking free users whether they want to watch an ad for it. */
@@ -276,8 +283,12 @@ fun AppContent(
         if (uri != null) openPreview(uri)
     }
 
+    // True until the first load finishes, so the empty state doesn't flash while contacts are read.
+    var initialLoadPending by remember { mutableStateOf(hasPermission(Manifest.permission.READ_CONTACTS)) }
     LaunchedEffect(Unit) {
-        if (hasPermission(Manifest.permission.READ_CONTACTS)) exportContactsViewModel.loadContacts()
+        if (hasPermission(Manifest.permission.READ_CONTACTS)) {
+            exportContactsViewModel.loadContacts { initialLoadPending = false }
+        }
     }
 
     when (pendingDialog) {
@@ -320,7 +331,7 @@ fun AppContent(
     }
 
     Scaffold(
-        containerColor = Color(0xFFF3F5F8),
+        containerColor = AppColors.themed(0xFFF3F5F8, 0xFF0E1319),
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         bottomBar = {
             if (showBottomBar) {
@@ -347,6 +358,7 @@ fun AppContent(
         ) {
             composable(MainTab.Contacts.route) {
                 ContactsScreen(
+                    isLoading = exportUiState.isLoading || initialLoadPending,
                     contacts = exportUiState.allContacts,
                     searchText = exportUiState.searchText,
                     selectedContacts = exportUiState.selectedContacts,
@@ -464,6 +476,8 @@ fun AppContent(
                     isPurchaseLoading = premiumUiState.isPurchaseLoading,
                     isRestoreLoading = premiumUiState.isRestoreLoading,
                     revenueCatAppUserId = premiumUiState.revenueCatAppUserId,
+                    darkMode = LocalDarkTheme.current,
+                    onDarkModeChange = { ThemeSettings.set(context, it) },
                     onBuyProClick = {
                         if (activity != null) {
                             premiumViewModel.buyPro(activity) { result ->

@@ -122,4 +122,6 @@
     <string name="backup_created">Backup criado.</string>
     <string name="backups_empty">Nenhum backup ainda.</string>
     <string name="backup_contact_count">%1$d contatos · toque para restaurar</string>
+    <string name="settings_dark_mode">Modo escuro</string>
+    <string name="loading_contacts">Carregando contatos…</string>
 </resources>

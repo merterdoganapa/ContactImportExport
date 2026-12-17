@@ -1,5 +1,7 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,7 +39,7 @@ fun ImportHistoryScreen(
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = Color(0xFFF3F5F8),
+        containerColor = AppColors.themed(0xFFF3F5F8, 0xFF0E1319),
         topBar = {
             ScreenTopBar(
                 title = stringResource(id = R.string.recent_imports),
@@ -47,7 +49,7 @@ fun ImportHistoryScreen(
                     Box(
                         modifier = Modifier
                             .clip(RoundedCornerShape(999.dp))
-                            .background(Color(0xFFFEE2E2))
+                            .background(AppColors.themed(0xFFFEE2E2, 0xFF4A2327))
                             .clickable(onClick = onClearAll)
                             .padding(8.dp),
                         contentAlignment = Alignment.Center
@@ -75,13 +77,13 @@ fun ImportHistoryScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White)
+                        colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                     ) {
                         Text(
                             text = stringResource(id = R.string.recent_imports_empty),
                             modifier = Modifier.padding(12.dp),
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF7A8593)
+                            color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
                         )
                     }
                 }

@@ -1,5 +1,7 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -55,10 +57,10 @@ fun SelectableOptionRow(
                 interactionSource = remember { MutableInteractionSource() }
             ),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         border = CardDefaults.outlinedCardBorder().copy(
             width = if (isSelected) 2.dp else 1.dp,
-            brush = SolidColor(if (isSelected) Color(0xFF1F86FF) else Color(0xFFE5ECF5))
+            brush = SolidColor(if (isSelected) AppColors.themed(0xFF1F86FF, 0xFF3B94FF) else AppColors.themed(0xFFE5ECF5, 0xFF2A323E))
         )
     ) {
         Row(
@@ -86,7 +88,7 @@ fun SelectableOptionRow(
                         text = title,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF161D28)
+                        color = AppColors.themed(0xFF161D28, 0xFFE6EAF0)
                     )
                     if (badge != null) {
                         Spacer(modifier = Modifier.width(8.dp))
@@ -119,10 +121,10 @@ private fun SelectionIndicator(isSelected: Boolean) {
         modifier = Modifier
             .size(28.dp)
             .clip(CircleShape)
-            .background(if (isSelected) Color(0xFF1F86FF) else Color.White)
+            .background(if (isSelected) AppColors.themed(0xFF1F86FF, 0xFF3B94FF) else AppColors.surface)
             .border(
                 width = 1.5.dp,
-                color = if (isSelected) Color(0xFF1F86FF) else Color(0xFFAED3FF),
+                color = if (isSelected) AppColors.themed(0xFF1F86FF, 0xFF3B94FF) else AppColors.themed(0xFFAED3FF, 0xFF3B6AA8),
                 shape = CircleShape
             ),
         contentAlignment = Alignment.Center

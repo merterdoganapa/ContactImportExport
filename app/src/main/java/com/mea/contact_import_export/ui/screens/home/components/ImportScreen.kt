@@ -1,5 +1,7 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -43,7 +45,6 @@ import androidx.compose.ui.unit.dp
 import com.mea.contact_import_export.R
 import com.mea.contact_import_export.data.ImportHistoryPreference
 import com.mea.contact_import_export.ui.components.PrimaryButton
-import com.mea.contact_import_export.ui.theme.PrimaryColor
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -64,7 +65,7 @@ fun ImportScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = Color(0xFFF3F5F8),
+        containerColor = AppColors.themed(0xFFF3F5F8, 0xFF0E1319),
         topBar = {
             ScreenTopBar(
                 title = stringResource(id = R.string.import_contacts_header),
@@ -86,7 +87,7 @@ fun ImportScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White)
+                        colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -110,8 +111,8 @@ fun ImportScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         SelectableOptionRow(
                             iconRes = R.drawable.ic_import_source_phone,
-                            iconBackground = Color(0xFFE7F0FF),
-                            iconTint = PrimaryColor,
+                            iconBackground = AppColors.themed(0xFFE7F0FF, 0xFF1F3350),
+                            iconTint = MaterialTheme.colorScheme.primary,
                             title = stringResource(id = R.string.phone_contacts),
                             subtitle = stringResource(id = R.string.local_storage),
                             isSelected = selectedSource == ImportSourceOption.Phone,
@@ -120,8 +121,8 @@ fun ImportScreen(
                         )
                         SelectableOptionRow(
                             iconRes = R.drawable.ic_import_source_vcf,
-                            iconBackground = Color(0xFFE7F0FF),
-                            iconTint = PrimaryColor,
+                            iconBackground = AppColors.themed(0xFFE7F0FF, 0xFF1F3350),
+                            iconTint = MaterialTheme.colorScheme.primary,
                             title = stringResource(id = R.string.vcf_file),
                             subtitle = stringResource(id = R.string.import_vcf),
                             isSelected = selectedSource == ImportSourceOption.Vcf,
@@ -153,7 +154,7 @@ fun ImportScreen(
                     Text(
                         text = stringResource(id = R.string.view_all),
                         style = MaterialTheme.typography.labelLarge,
-                        color = PrimaryColor,
+                        color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.clickable(onClick = onViewAllRecentImports)
                     )
                 }
@@ -163,13 +164,13 @@ fun ImportScreen(
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(containerColor = Color.White)
+                        colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                     ) {
                         Text(
                             text = stringResource(id = R.string.recent_imports_empty),
                             modifier = Modifier.padding(12.dp),
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF7A8593)
+                            color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
                         )
                     }
                 }
@@ -202,7 +203,7 @@ internal fun RecentImportRow(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White)
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface)
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
@@ -212,14 +213,14 @@ internal fun RecentImportRow(
                 modifier = Modifier
                     .size(40.dp)
                     .clip(CircleShape)
-                    .background(Color(0xFFE9EDF3)),
+                    .background(AppColors.themed(0xFFE9EDF3, 0xFF2A323E)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(id = iconRes),
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
-                    tint = Color(0xFF8A95A5)
+                    tint = AppColors.themed(0xFF8A95A5, 0xFF7C8798)
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
@@ -228,12 +229,12 @@ internal fun RecentImportRow(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFF1F2937)
+                    color = AppColors.themed(0xFF1F2937, 0xFFE6EAF0)
                 )
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.titleSmall,
-                    color = Color(0xFF6B7280)
+                    color = AppColors.themed(0xFF6B7280, 0xFF9AA5B5)
                 )
             }
             Box(

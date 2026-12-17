@@ -122,4 +122,6 @@
     <string name="backup_created">Sicherung erstellt.</string>
     <string name="backups_empty">Noch keine Sicherungen.</string>
     <string name="backup_contact_count">%1$d Kontakte · zum Wiederherstellen tippen</string>
+    <string name="settings_dark_mode">Dunkelmodus</string>
+    <string name="loading_contacts">Kontakte werden geladen…</string>
 </resources>

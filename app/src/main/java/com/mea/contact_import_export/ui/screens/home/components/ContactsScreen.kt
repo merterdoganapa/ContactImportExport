@@ -1,5 +1,8 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import androidx.compose.material3.CircularProgressIndicator
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -72,12 +75,12 @@ import com.mea.contact_import_export.R
 import com.mea.contact_import_export.data.contacts.Duplicates
 import com.mea.contact_import_export.data.model.Contact
 import com.mea.contact_import_export.ui.components.PrimaryButton
-import com.mea.contact_import_export.ui.theme.PrimaryColor
 import kotlinx.coroutines.delay
 
 @Composable
 fun ContactsScreen(
     modifier: Modifier = Modifier,
+    isLoading: Boolean = false,
     contacts: List<Contact>,
     selectedContacts: List<Contact>,
     searchText: String,
@@ -122,7 +125,21 @@ fun ContactsScreen(
         val selectedCountLabel =
             if (selectedContacts.size > 999) "999+" else selectedContacts.size.toString()
 
-        if (isEmptyState) {
+        if (isEmptyState && isLoading) {
+            Column(
+                modifier = Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                CircularProgressIndicator()
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = stringResource(id = R.string.loading_contacts),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
+                )
+            }
+        } else if (isEmptyState) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -161,7 +178,7 @@ fun ContactsScreen(
                                 Text(
                                     text = "${contacts.size} ${stringResource(id = R.string.total_label)}",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = PrimaryColor
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                             }
                             CircleActionButton(
@@ -191,8 +208,8 @@ fun ContactsScreen(
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = Color.Transparent,
                                 unfocusedBorderColor = Color.Transparent,
-                                focusedContainerColor = Color.White,
-                                unfocusedContainerColor = Color.White
+                                focusedContainerColor = AppColors.surface,
+                                unfocusedContainerColor = AppColors.surface
                             )
                         )
                     }
@@ -243,7 +260,7 @@ fun ContactsScreen(
                 if (groupedContacts.isEmpty()) {
                     item {
                         Card(
-                            colors = CardDefaults.cardColors(containerColor = Color.White),
+                            colors = CardDefaults.cardColors(containerColor = AppColors.surface),
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
@@ -266,10 +283,10 @@ fun ContactsScreen(
                             Text(
                                 text = initial,
                                 style = MaterialTheme.typography.labelLarge,
-                                color = PrimaryColor,
+                                color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(Color(0xFFF3F5F8))
+                                    .background(AppColors.themed(0xFFF3F5F8, 0xFF0E1319))
                                     .padding(vertical = 4.dp)
                             )
                         }
@@ -290,7 +307,7 @@ fun ContactsScreen(
                         .padding(horizontal = 16.dp, vertical = 12.dp)
                         .navigationBarsPadding(),
                     shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF0F1724))
+                    colors = CardDefaults.cardColors(containerColor = AppColors.themed(0xFF0F1724, 0xFF2A3445))
                 ) {
                     Row(
                         modifier = Modifier
@@ -304,7 +321,7 @@ fun ContactsScreen(
                                 modifier = Modifier
                                     .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
                                     .clip(RoundedCornerShape(999.dp))
-                                    .background(PrimaryColor),
+                                    .background(MaterialTheme.colorScheme.primary),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Text(
@@ -427,12 +444,12 @@ private fun ContactsEmptyState(
             text = stringResource(id = R.string.contacts_empty_title),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
-            color = Color(0xFF111827)
+            color = AppColors.themed(0xFF111827, 0xFFF1F4F8)
         )
         Text(
             text = stringResource(id = R.string.contacts_empty_description),
             style = MaterialTheme.typography.bodyMedium,
-            color = Color(0xFF6B7280),
+            color = AppColors.themed(0xFF6B7280, 0xFF9AA5B5),
             modifier = Modifier.padding(horizontal = 16.dp),
             textAlign = TextAlign.Center
         )
@@ -471,7 +488,7 @@ private fun ContactsEmptyState(
                         .height(6.dp)
                         .width(if (isSelected) 18.dp else 6.dp)
                         .clip(RoundedCornerShape(999.dp))
-                        .background(if (isSelected) PrimaryColor else Color(0xFFD2D9E3))
+                        .background(if (isSelected) MaterialTheme.colorScheme.primary else AppColors.themed(0xFFD2D9E3, 0xFF3A4350))
                 )
             }
         }
@@ -498,7 +515,7 @@ private fun EmptyActionCard(
     onClick: () -> Unit
 ) {
     Card(
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface),
         shape = RoundedCornerShape(18.dp),
         modifier = modifier
     ) {
@@ -516,13 +533,13 @@ private fun EmptyActionCard(
                     modifier = Modifier
                         .size(30.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFFE7F0FF)),
+                        .background(AppColors.themed(0xFFE7F0FF, 0xFF1F3350)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         painter = painterResource(id = iconRes),
                         contentDescription = null,
-                        tint = PrimaryColor,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(16.dp)
                     )
                 }
@@ -535,7 +552,7 @@ private fun EmptyActionCard(
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
-                color = Color(0xFF667085)
+                color = AppColors.themed(0xFF667085, 0xFFA0AABA)
             )
             if (primary) {
                 PrimaryButton(
@@ -550,9 +567,9 @@ private fun EmptyActionCard(
                         .heightIn(min = 52.dp),
                     shape = RoundedCornerShape(12.dp),
                     colors = ButtonDefaults.outlinedButtonColors(
-                        contentColor = PrimaryColor
+                        contentColor = MaterialTheme.colorScheme.primary
                     ),
-                    border = BorderStroke(1.5.dp, Color(0xFFAED3FF))
+                    border = BorderStroke(1.5.dp, AppColors.themed(0xFFAED3FF, 0xFF3B6AA8))
                 ) {
                     Text(text = buttonText, fontWeight = FontWeight.Bold)
                 }
@@ -570,14 +587,14 @@ private fun CircleActionButton(
     Surface(
         modifier = Modifier.size(36.dp),
         shape = CircleShape,
-        color = Color.White,
+        color = AppColors.surface,
         shadowElevation = 3.dp
     ) {
         IconButton(onClick = onClick) {
             Icon(
                 imageVector = icon,
                 contentDescription = contentDescription,
-                tint = PrimaryColor
+                tint = MaterialTheme.colorScheme.primary
             )
         }
     }
@@ -593,7 +610,7 @@ private fun DuplicatesCard(
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White)
+            colors = CardDefaults.cardColors(containerColor = AppColors.surface)
         ) {
             Row(
                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
@@ -603,13 +620,13 @@ private fun DuplicatesCard(
                     modifier = Modifier
                         .size(44.dp)
                         .clip(CircleShape)
-                        .background(Color(0xFFE8F1FF)),
+                        .background(AppColors.themed(0xFFE8F1FF, 0xFF1F3350)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.Person,
                         contentDescription = null,
-                        tint = PrimaryColor,
+                        tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -624,7 +641,7 @@ private fun DuplicatesCard(
                     Text(
                         text = stringResource(id = R.string.duplicate_subtitle),
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color(0xFF75808F),
+                        color = AppColors.themed(0xFF75808F, 0xFF9AA5B5),
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -665,8 +682,8 @@ private fun ContactListRow(
         else -> stringResource(id = R.string.no_info_available)
     }
     val showWorkTag = contact.organization.isNotBlank()
-    val backgroundColor = if (selected) Color(0xFFEDF4FF) else Color.White
-    val borderColor = if (selected) Color(0xFFB8D7FF) else Color.Transparent
+    val backgroundColor = if (selected) AppColors.themed(0xFFEDF4FF, 0xFF1F3350) else AppColors.surface
+    val borderColor = if (selected) AppColors.themed(0xFFB8D7FF, 0xFF3B6AA8) else Color.Transparent
 
     Card(
         modifier = Modifier
@@ -686,8 +703,8 @@ private fun ContactListRow(
                 modifier = Modifier
                     .size(20.dp)
                     .clip(CircleShape)
-                    .border(1.dp, Color(0xFFC8D2E0), CircleShape)
-                    .background(if (selected) PrimaryColor else Color.Transparent),
+                    .border(1.dp, AppColors.themed(0xFFC8D2E0, 0xFF3A4350), CircleShape)
+                    .background(if (selected) MaterialTheme.colorScheme.primary else Color.Transparent),
                 contentAlignment = Alignment.Center
             ) {
                 if (selected) {
@@ -711,13 +728,13 @@ private fun ContactListRow(
                     Icon(
                         imageVector = Icons.Default.Person,
                         contentDescription = null,
-                        tint = Color(0xFF98A2B3),
+                        tint = AppColors.themed(0xFF98A2B3, 0xFF7C8798),
                         modifier = Modifier.size(18.dp)
                     )
                 } else {
                     Text(
                         text = getInitials(contact.name),
-                        color = Color(0xFF2D3748),
+                        color = AppColors.themed(0xFF2D3748, 0xFFE6EAF0),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -733,26 +750,26 @@ private fun ContactListRow(
                 Text(
                     text = subtitle.orEmpty(),
                     style = MaterialTheme.typography.bodySmall,
-                    color = Color(0xFF7A8593)
+                    color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
                 )
             }
             if (showWorkTag) {
                 Box(
                     modifier = Modifier
                         .clip(CircleShape)
-                        .background(Color(0xFFF1F5F9))
+                        .background(AppColors.themed(0xFFF1F5F9, 0xFF252C37))
                         .padding(horizontal = 8.dp, vertical = 3.dp)
                 ) {
                     Text(
                         text = stringResource(id = R.string.work_tag),
-                        color = Color(0xFF667085),
+                        color = AppColors.themed(0xFF667085, 0xFFA0AABA),
                         style = MaterialTheme.typography.labelSmall
                     )
                 }
             } else {
                 Text(
                     text = "\u203A",
-                    color = Color(0xFFB0BAC8),
+                    color = AppColors.themed(0xFFB0BAC8, 0xFF6B7686),
                     style = MaterialTheme.typography.titleMedium
                 )
             }
@@ -786,13 +803,14 @@ private fun BottomActionIcon(
     }
 }
 
+@Composable
 private fun contactAvatarColor(name: String): Color {
     val palette = listOf(
-        Color(0xFFFCE4B2),
-        Color(0xFFD1F2DE),
-        Color(0xFFF8D6DD),
-        Color(0xFFE4E7EC),
-        Color(0xFFD9EDFF)
+        AppColors.themed(0xFFFCE4B2, 0xFF5A4A2A),
+        AppColors.themed(0xFFD1F2DE, 0xFF24402F),
+        AppColors.themed(0xFFF8D6DD, 0xFF5A2F3A),
+        AppColors.themed(0xFFE4E7EC, 0xFF2F3743),
+        AppColors.themed(0xFFD9EDFF, 0xFF27415F)
     )
     return palette[kotlin.math.abs(name.hashCode()) % palette.size]
 }

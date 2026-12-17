@@ -122,4 +122,6 @@
     <string name="backup_created">Копия создана.</string>
     <string name="backups_empty">Копий пока нет.</string>
     <string name="backup_contact_count">Контактов: %1$d · нажмите для восстановления</string>
+    <string name="settings_dark_mode">Тёмная тема</string>
+    <string name="loading_contacts">Загрузка контактов…</string>
 </resources>

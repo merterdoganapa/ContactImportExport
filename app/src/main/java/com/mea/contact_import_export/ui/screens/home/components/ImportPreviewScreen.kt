@@ -1,5 +1,7 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -46,7 +48,7 @@ fun ImportPreviewScreen(
     val allSelected = selectedCount == state.preview.size
 
     Scaffold(
-        containerColor = Color(0xFFF3F5F8),
+        containerColor = AppColors.themed(0xFFF3F5F8, 0xFF0E1319),
         topBar = {
             ScreenTopBar(
                 title = stringResource(R.string.import_preview_title),
@@ -98,7 +100,7 @@ fun ImportPreviewScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onToggle(contact) },
-                        colors = CardDefaults.cardColors(containerColor = Color.White)
+                        colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                     ) {
                         Row(
                             modifier = Modifier.padding(8.dp),
@@ -113,7 +115,7 @@ fun ImportPreviewScreen(
                                 Text(
                                     text = (contact.phones + contact.emails).joinToString(" · "),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = Color(0xFF7A8593)
+                                    color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
                                 )
                             }
                         }

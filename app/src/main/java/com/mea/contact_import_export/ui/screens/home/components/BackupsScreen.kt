@@ -1,5 +1,7 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,9 +40,9 @@ fun BackupsScreen(
     onRestore: (Backup) -> Unit,
     onBack: () -> Unit
 ) {
-    val cardColors = CardDefaults.cardColors(containerColor = Color.White)
+    val cardColors = CardDefaults.cardColors(containerColor = AppColors.surface)
     Scaffold(
-        containerColor = Color(0xFFF3F5F8),
+        containerColor = AppColors.themed(0xFFF3F5F8, 0xFF0E1319),
         topBar = {
             ScreenTopBar(title = stringResource(R.string.backups_title), showBackButton = true, onBack = onBack)
         }
@@ -60,7 +62,7 @@ fun BackupsScreen(
                             Text(
                                 stringResource(R.string.auto_backup_description),
                                 style = MaterialTheme.typography.bodySmall,
-                                color = Color(0xFF7A8593)
+                                color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
                             )
                         }
                         Switch(checked = autoBackupEnabled, onCheckedChange = onAutoBackupChange)
@@ -87,7 +89,7 @@ fun BackupsScreen(
                         Text(
                             stringResource(R.string.backup_contact_count, backup.contactCount),
                             style = MaterialTheme.typography.bodySmall,
-                            color = Color(0xFF7A8593)
+                            color = AppColors.themed(0xFF7A8593, 0xFF9AA5B5)
                         )
                     }
                 }

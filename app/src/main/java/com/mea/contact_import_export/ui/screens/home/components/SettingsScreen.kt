@@ -1,5 +1,8 @@
 package com.mea.contact_import_export.ui.screens.home.components
 
+import androidx.compose.material3.Switch
+import com.mea.contact_import_export.ui.theme.AppColors
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,7 +44,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mea.contact_import_export.BuildConfig
 import com.mea.contact_import_export.R
-import com.mea.contact_import_export.ui.theme.PrimaryColor
 
 @Composable
 fun SettingsScreen(
@@ -54,6 +56,8 @@ fun SettingsScreen(
     onRestorePurchasesClick: () -> Unit,
     onRevenueCatIdClick: () -> Unit,
     onBackupsClick: () -> Unit,
+    darkMode: Boolean,
+    onDarkModeChange: (Boolean) -> Unit,
     showAdPrivacyOptions: Boolean,
     onAdPrivacyOptionsClick: () -> Unit,
     onPrivacyPolicyClick: () -> Unit,
@@ -62,7 +66,7 @@ fun SettingsScreen(
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
-        containerColor = Color(0xFFF3F5F8),
+        containerColor = AppColors.themed(0xFFF3F5F8, 0xFF0E1319),
         topBar = {
             ScreenTopBar(title = stringResource(id = R.string.settings_tab))
         }
@@ -105,7 +109,7 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                    colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                 ) {
                     AboutRow(
                         iconRes = R.drawable.ic_export_format_vcf,
@@ -113,6 +117,21 @@ fun SettingsScreen(
                         trailingText = null,
                         onClick = onBackupsClick
                     )
+                    HorizontalDivider(color = AppColors.themed(0xFFE8EDF4, 0xFF2A323E))
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = stringResource(id = R.string.settings_dark_mode),
+                            modifier = Modifier.weight(1f),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = AppColors.themed(0xFF1F2937, 0xFFE6EAF0)
+                        )
+                        Switch(checked = darkMode, onCheckedChange = onDarkModeChange)
+                    }
                 }
             }
 
@@ -123,7 +142,7 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                    colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                 ) {
                     AboutRow(
                         iconRes = R.drawable.ic_about_info,
@@ -135,7 +154,7 @@ fun SettingsScreen(
                         ),
                         onClick = null
                     )
-                    HorizontalDivider(color = Color(0xFFE8EDF4))
+                    HorizontalDivider(color = AppColors.themed(0xFFE8EDF4, 0xFF2A323E))
                     AboutRow(
                         iconRes = R.drawable.ic_about_info,
                         title = stringResource(id = R.string.settings_account_id),
@@ -144,7 +163,7 @@ fun SettingsScreen(
                         trailingCompact = true,
                         showChevron = false
                     )
-                    HorizontalDivider(color = Color(0xFFE8EDF4))
+                    HorizontalDivider(color = AppColors.themed(0xFFE8EDF4, 0xFF2A323E))
                     AboutRow(
                         iconRes = R.drawable.ic_about_policy,
                         title = stringResource(id = R.string.settings_privacy_policy_terms),
@@ -152,7 +171,7 @@ fun SettingsScreen(
                         onClick = onPrivacyPolicyClick
                     )
                     if (showAdPrivacyOptions) {
-                        HorizontalDivider(color = Color(0xFFE8EDF4))
+                        HorizontalDivider(color = AppColors.themed(0xFFE8EDF4, 0xFF2A323E))
                         AboutRow(
                             iconRes = R.drawable.ic_about_policy,
                             title = stringResource(id = R.string.ad_privacy_options),
@@ -170,7 +189,7 @@ fun SettingsScreen(
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White)
+                    colors = CardDefaults.cardColors(containerColor = AppColors.surface)
                 ) {
                     AboutRow(
                         iconRes = R.drawable.ic_support_contact,
@@ -178,7 +197,7 @@ fun SettingsScreen(
                         trailingText = null,
                         onClick = onContactUsClick
                     )
-                    HorizontalDivider(color = Color(0xFFE8EDF4))
+                    HorizontalDivider(color = AppColors.themed(0xFFE8EDF4, 0xFF2A323E))
                     AboutRow(
                         iconRes = R.drawable.ic_support_rate,
                         title = stringResource(id = R.string.settings_rate_us),
@@ -200,7 +219,7 @@ private fun PremiumBannerCard(
     val gradient = if (isProUser) {
         Brush.horizontalGradient(listOf(Color(0xFF16A34A), Color(0xFF22C55E)))
     } else {
-        Brush.horizontalGradient(listOf(Color(0xFF137FEC), Color(0xFF2F80ED)))
+        Brush.horizontalGradient(listOf(AppColors.themed(0xFF137FEC, 0xFF4C9AFF), Color(0xFF2F80ED)))
     }
     val title = if (isProUser) {
         stringResource(id = R.string.settings_premium_active_title)
@@ -216,7 +235,7 @@ private fun PremiumBannerCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White)
+        colors = CardDefaults.cardColors(containerColor = AppColors.surface)
     ) {
         Row(
             modifier = Modifier
@@ -241,7 +260,7 @@ private fun PremiumBannerCard(
                 )
                 Text(
                     text = subtitle,
-                    color = Color(0xFFEAF3FF),
+                    color = AppColors.themed(0xFFEAF3FF, 0xFF1F3350),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -260,7 +279,7 @@ private fun PremiumBannerCard(
                         } else {
                             stringResource(id = R.string.settings_upgrade_now)
                         },
-                        color = Color(0xFF137FEC),
+                        color = AppColors.themed(0xFF137FEC, 0xFF4C9AFF),
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -290,7 +309,7 @@ private fun SettingsSectionTitle(text: String) {
     Text(
         text = text.uppercase(),
         style = MaterialTheme.typography.labelMedium,
-        color = Color(0xFF6B7280),
+        color = AppColors.themed(0xFF6B7280, 0xFF9AA5B5),
         fontWeight = FontWeight.Bold
     )
 }
@@ -324,14 +343,14 @@ private fun AboutRow(
             modifier = Modifier
                 .size(28.dp)
                 .clip(CircleShape)
-                .background(Color(0xFFE7F0FF)),
+                .background(AppColors.themed(0xFFE7F0FF, 0xFF1F3350)),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Icon(
                 painter = painterResource(id = iconRes),
                 contentDescription = null,
-                tint = Color(0xFF64748B),
+                tint = AppColors.themed(0xFF64748B, 0xFF9AA5B5),
                 modifier = Modifier.size(16.dp)
             )
         }
@@ -341,13 +360,13 @@ private fun AboutRow(
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             modifier = Modifier.weight(1f),
-            color = Color(0xFF1F2937)
+            color = AppColors.themed(0xFF1F2937, 0xFFE6EAF0)
         )
         if (trailingText != null) {
             Text(
                 text = trailingText,
                 style = if (trailingCompact) MaterialTheme.typography.labelSmall else MaterialTheme.typography.titleSmall,
-                color = Color(0xFF94A3B8),
+                color = AppColors.themed(0xFF94A3B8, 0xFF7C8798),
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -359,7 +378,7 @@ private fun AboutRow(
             Text(
                 text = "\u203A",
                 style = MaterialTheme.typography.titleMedium,
-                color = Color(0xFFB0BAC8)
+                color = AppColors.themed(0xFFB0BAC8, 0xFF6B7686)
             )
         }
     }

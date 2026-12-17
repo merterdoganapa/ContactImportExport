@@ -122,4 +122,6 @@
     <string name="backup_created">备份已创建。</string>
     <string name="backups_empty">暂无备份。</string>
     <string name="backup_contact_count">%1$d 个联系人 · 点按恢复</string>
+    <string name="settings_dark_mode">深色模式</string>
+    <string name="loading_contacts">正在加载联系人…</string>
 </resources>
