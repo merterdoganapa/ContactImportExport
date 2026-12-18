@@ -1,0 +1,849 @@
+﻿play_locale,folder,title,short_description,full_description,screenshot_headlines
+en-US,en,Contact Import&Export,"Import, export, back up and clean up your contacts in VCF or CSV.","Contact Import&Export is the simple way to move, back up and tidy up the contacts on your phone.
+
+Switching phones? Cleaning up a messy address book? Need a spreadsheet of your contacts? Do it all in a few taps.
+
+IMPORT
+• Import contacts from VCF (vCard) and CSV files
+• Review every contact before saving, and deselect the ones you don't want
+• Add a country code to local numbers automatically
+• Keep a history of your recent imports
+
+EXPORT
+• Export all contacts, or only the ones you select
+• Choose VCF (standard contact format) or CSV (spreadsheet compatible, Pro)
+• Filter to contacts that have a phone number
+• Save to your device or share with any app
+
+CLEAN UP DUPLICATES
+• Find contacts that share the same phone number
+• Merge them in one tap and keep your address book tidy
+
+BACK UP
+• Create a backup of your contacts whenever you like
+• Turn on a weekly automatic backup
+• Restore from a backup in seconds
+
+BEAUTIFUL AND EASY
+• Fast search by name, email or company
+• Select many contacts at once
+• Light and dark mode, with a switch in Settings
+• Available in 20 languages
+
+PRIVACY FIRST
+Your contacts stay on your device. The app does not upload your address book to any server.
+
+Upgrade to Pro to remove ads and unlock extra features such as CSV export.
+
+Questions or ideas? Contact us from Settings. We read every message.",
+tr-TR,tr,Kişi İçe & Dışa Aktarma,"Kişilerinizi VCF veya CSV ile aktarın, yedekleyin ve çift kayıtları temizleyin.","Kişi İçe & Dışa Aktarma, telefonunuzdaki kişileri taşımanın, yedeklemenin ve düzenlemenin kolay yoludur.
+
+Telefon mu değiştiriyorsunuz? Dağınık bir rehberi mi toparlıyorsunuz? Kişilerinizi tablo olarak mı almak istiyorsunuz? Hepsini birkaç dokunuşla yapın.
+
+İÇE AKTARMA
+• VCF (vCard) ve CSV dosyalarından kişileri içe aktarın
+• Kaydetmeden önce her kişiyi gözden geçirin, istemediklerinizin seçimini kaldırın
+• Yerel numaralara otomatik ülke kodu ekleyin
+• Son içe aktarmalarınızın geçmişini görün
+
+DIŞA AKTARMA
+• Tüm kişileri ya da yalnızca seçtiklerinizi dışa aktarın
+• VCF (standart kişi formatı) veya CSV (e-tablo uyumlu, Pro) seçin
+• Sadece telefon numarası olan kişilere filtreleyin
+• Cihaza kaydedin veya istediğiniz uygulamayla paylaşın
+
+ÇİFT KAYITLARI TEMİZLEYİN
+• Aynı telefon numarasını paylaşan kişileri bulun
+• Tek dokunuşla birleştirin, rehberiniz derli toplu kalsın
+
+YEDEKLEME
+• Kişilerinizin yedeğini istediğiniz zaman alın
+• Haftalık otomatik yedeği açın
+• Yedekten saniyeler içinde geri yükleyin
+
+ŞIK VE KOLAY
+• Ad, e-posta veya şirkete göre hızlı arama
+• Birçok kişiyi aynı anda seçin
+• Açık ve koyu mod, Ayarlar'dan tek anahtarla
+• 20 dilde kullanım
+
+ÖNCE GİZLİLİK
+Kişileriniz cihazınızda kalır. Uygulama rehberinizi hiçbir sunucuya yüklemez.
+
+Reklamları kaldırmak ve CSV dışa aktarma gibi ek özelliklerin kilidini açmak için Pro'ya geçin.
+
+Soru ya da fikirleriniz mi var? Ayarlar'dan bize ulaşın, her mesajı okuyoruz.",
+ar,ar,استيراد وتصدير جهات الاتصال,استورد وصدّر جهات اتصالك ونظّفها واحفظ نسخًا احتياطية بصيغة VCF أو CSV.,"استيراد وتصدير جهات الاتصال هو الطريقة السهلة لنقل جهات الاتصال على هاتفك وحفظها احتياطيًا وتنظيمها.
+
+هل ستغيّر هاتفك؟ دفتر العناوين فوضوي؟ تحتاج جهات اتصالك في جدول بيانات؟ أنجز كل ذلك بنقرات قليلة.
+
+الاستيراد
+• استيراد جهات الاتصال من ملفات VCF (vCard) وCSV
+• راجع كل جهة اتصال قبل الحفظ وألغِ تحديد ما لا تريده
+• إضافة رمز الدولة تلقائيًا إلى الأرقام المحلية
+• سجل بآخر عمليات الاستيراد
+
+التصدير
+• صدّر كل جهات الاتصال أو المحددة فقط
+• اختر VCF (الصيغة القياسية) أو CSV (متوافق مع جداول البيانات، Pro)
+• تصفية جهات الاتصال التي لديها رقم هاتف
+• احفظ على الجهاز أو شارك عبر أي تطبيق
+
+تنظيف المكررات
+• اعثر على جهات الاتصال التي تشترك في رقم الهاتف نفسه
+• ادمجها بنقرة واحدة وحافظ على ترتيب دفتر العناوين
+
+النسخ الاحتياطي
+• أنشئ نسخة احتياطية من جهات اتصالك متى شئت
+• فعّل النسخ الاحتياطي الأسبوعي التلقائي
+• استعد من نسخة احتياطية في ثوانٍ
+
+جميل وسهل
+• بحث سريع بالاسم أو البريد الإلكتروني أو الشركة
+• حدّد عدة جهات اتصال دفعة واحدة
+• الوضع الفاتح والداكن مع مفتاح في الإعدادات
+• متوفر بـ 20 لغة
+
+الخصوصية أولًا
+تبقى جهات اتصالك على جهازك. لا يرفع التطبيق دفتر عناوينك إلى أي خادم.
+
+رقّ إلى Pro لإزالة الإعلانات وفتح ميزات إضافية مثل التصدير بصيغة CSV.
+
+لديك أسئلة أو أفكار؟ تواصل معنا من الإعدادات. نقرأ كل رسالة.","1. كل جهات اتصالك مرتبة بأناقة
+2. استورد من ملفات VCF أو CSV
+3. راجع كل جهة اتصال قبل الحفظ
+4. صدّر إلى VCF أو CSV في ثوانٍ
+5. اكتشف جهات الاتصال المكررة ودمجها
+6. انسخ جهات اتصالك احتياطيًا متى شئت
+7. الوضع الداكن مريح للعين"
+de-DE,de,Kontakt Import & Export,"Kontakte als VCF oder CSV importieren, exportieren, sichern und aufräumen.","Kontakt Import & Export ist der einfache Weg, die Kontakte auf deinem Handy zu übertragen, zu sichern und aufzuräumen.
+
+Neues Handy? Chaos im Adressbuch? Du brauchst deine Kontakte als Tabelle? Erledige alles mit wenigen Fingertipps.
+
+IMPORT
+• Kontakte aus VCF- (vCard) und CSV-Dateien importieren
+• Jeden Kontakt vor dem Speichern prüfen und unerwünschte abwählen
+• Ländervorwahl automatisch zu lokalen Nummern hinzufügen
+• Verlauf deiner letzten Importe
+
+EXPORT
+• Alle Kontakte oder nur die ausgewählten exportieren
+• VCF (Standardformat) oder CSV (tabellenkompatibel, Pro) wählen
+• Nur Kontakte mit Telefonnummer exportieren
+• Auf dem Gerät speichern oder mit jeder App teilen
+
+DOPPELTE KONTAKTE BEREINIGEN
+• Kontakte mit derselben Telefonnummer finden
+• Mit einem Tipp zusammenführen und das Adressbuch ordentlich halten
+
+SICHERUNG
+• Jederzeit eine Sicherung deiner Kontakte erstellen
+• Wöchentliche automatische Sicherung aktivieren
+• In Sekunden aus einer Sicherung wiederherstellen
+
+SCHÖN UND EINFACH
+• Schnelle Suche nach Name, E-Mail oder Firma
+• Viele Kontakte auf einmal auswählen
+• Heller und dunkler Modus, umschaltbar in den Einstellungen
+• In 20 Sprachen verfügbar
+
+DATENSCHUTZ ZUERST
+Deine Kontakte bleiben auf deinem Gerät. Die App lädt dein Adressbuch auf keinen Server hoch.
+
+Mit Pro entfernst du Werbung und schaltest Extras wie den CSV-Export frei.
+
+Fragen oder Ideen? Schreib uns über die Einstellungen. Wir lesen jede Nachricht.","1. Alle Kontakte, schön geordnet
+2. Import aus VCF- oder CSV-Dateien
+3. Jeden Kontakt prüfen, bevor du speicherst
+4. Export als VCF oder CSV in Sekunden
+5. Doppelte Kontakte finden und vereinen
+6. Sichere deine Kontakte jederzeit
+7. Dunkelmodus, schonend für die Augen"
+es-ES,es,Importar y Exportar Contactos,"Importa, exporta, respalda y ordena tus contactos en VCF o CSV.","Contact Importación&Exportación es la forma sencilla de mover, respaldar y ordenar los contactos de tu teléfono.
+
+¿Cambias de teléfono? ¿Tu agenda es un caos? ¿Necesitas tus contactos en una hoja de cálculo? Hazlo todo con unos toques.
+
+IMPORTAR
+• Importa contactos desde archivos VCF (vCard) y CSV
+• Revisa cada contacto antes de guardar y desmarca los que no quieras
+• Añade el prefijo del país automáticamente a los números locales
+• Consulta el historial de tus últimas importaciones
+
+EXPORTAR
+• Exporta todos los contactos o solo los que selecciones
+• Elige VCF (formato estándar) o CSV (compatible con hojas de cálculo, Pro)
+• Filtra los contactos que tienen número de teléfono
+• Guarda en el dispositivo o comparte con cualquier app
+
+LIMPIA LOS DUPLICADOS
+• Encuentra contactos con el mismo número de teléfono
+• Únelos con un toque y mantén tu agenda ordenada
+
+COPIA DE SEGURIDAD
+• Crea una copia de tus contactos cuando quieras
+• Activa la copia automática semanal
+• Restaura desde una copia en segundos
+
+BONITA Y FÁCIL
+• Búsqueda rápida por nombre, correo o empresa
+• Selecciona muchos contactos a la vez
+• Modo claro y oscuro, con un interruptor en Ajustes
+• Disponible en 20 idiomas
+
+PRIVACIDAD ANTE TODO
+Tus contactos se quedan en tu dispositivo. La app no sube tu agenda a ningún servidor.
+
+Pásate a Pro para quitar los anuncios y desbloquear extras como la exportación a CSV.
+
+¿Preguntas o ideas? Escríbenos desde Ajustes. Leemos todos los mensajes.","1. Todos tus contactos, bien organizados
+2. Importa desde archivos VCF o CSV
+3. Revisa cada contacto antes de guardar
+4. Exporta a VCF o CSV en segundos
+5. Detecta y une contactos duplicados
+6. Copia de seguridad cuando quieras
+7. Modo oscuro, cómodo para la vista"
+fr-FR,fr,Import & Export de Contacts,"Importez, exportez, sauvegardez et nettoyez vos contacts en VCF ou CSV.","Importation & Exportation de Contacts est le moyen simple de déplacer, sauvegarder et ranger les contacts de votre téléphone.
+
+Vous changez de téléphone ? Votre répertoire est en désordre ? Vous voulez vos contacts dans un tableur ? Faites tout en quelques appuis.
+
+IMPORT
+• Importez des contacts depuis des fichiers VCF (vCard) et CSV
+• Vérifiez chaque contact avant d'enregistrer et décochez ceux dont vous ne voulez pas
+• Ajoutez automatiquement l'indicatif du pays aux numéros locaux
+• Gardez l'historique de vos derniers imports
+
+EXPORT
+• Exportez tous les contacts ou seulement ceux que vous sélectionnez
+• Choisissez VCF (format standard) ou CSV (compatible tableur, Pro)
+• Filtrez les contacts qui ont un numéro de téléphone
+• Enregistrez sur l'appareil ou partagez avec n'importe quelle appli
+
+NETTOYEZ LES DOUBLONS
+• Repérez les contacts qui partagent le même numéro
+• Fusionnez-les d'un appui et gardez un répertoire propre
+
+SAUVEGARDE
+• Créez une sauvegarde de vos contacts quand vous voulez
+• Activez la sauvegarde automatique hebdomadaire
+• Restaurez depuis une sauvegarde en quelques secondes
+
+BELLE ET SIMPLE
+• Recherche rapide par nom, e-mail ou entreprise
+• Sélectionnez plusieurs contacts à la fois
+• Mode clair et sombre, avec un interrupteur dans les Paramètres
+• Disponible en 20 langues
+
+VIE PRIVÉE D'ABORD
+Vos contacts restent sur votre appareil. L'application n'envoie votre répertoire à aucun serveur.
+
+Passez à Pro pour supprimer les publicités et débloquer des extras comme l'export CSV.
+
+Des questions ou des idées ? Écrivez-nous depuis les Paramètres. Nous lisons chaque message.","1. Tous vos contacts, bien organisés
+2. Importez depuis des fichiers VCF ou CSV
+3. Vérifiez chaque contact avant d'enregistrer
+4. Exportez en VCF ou CSV en quelques secondes
+5. Repérez et fusionnez les doublons
+6. Sauvegardez vos contacts quand vous voulez
+7. Mode sombre, reposant pour les yeux"
+hi-IN,hi,Contact Import&Export,"अपने संपर्कों को VCF या CSV में इंपोर्ट, एक्सपोर्ट, बैकअप और साफ़ करें।","Contact Import&Export आपके फ़ोन के संपर्कों को ले जाने, बैकअप लेने और व्यवस्थित करने का आसान तरीका है।
+
+नया फ़ोन ले रहे हैं? एड्रेस बुक बिखरी हुई है? संपर्कों की स्प्रेडशीट चाहिए? सब कुछ कुछ ही टैप में करें।
+
+इंपोर्ट
+• VCF (vCard) और CSV फ़ाइलों से संपर्क इंपोर्ट करें
+• सेव करने से पहले हर संपर्क देखें और जो नहीं चाहिए उसे हटाएँ
+• स्थानीय नंबरों में देश कोड अपने-आप जोड़ें
+• हाल के इंपोर्ट का इतिहास देखें
+
+एक्सपोर्ट
+• सभी संपर्क या सिर्फ़ चुने हुए संपर्क एक्सपोर्ट करें
+• VCF (मानक फ़ॉर्मैट) या CSV (स्प्रेडशीट के अनुकूल, Pro) चुनें
+• सिर्फ़ फ़ोन नंबर वाले संपर्क फ़िल्टर करें
+• डिवाइस में सेव करें या किसी भी ऐप से शेयर करें
+
+डुप्लिकेट संपर्क साफ़ करें
+• एक ही फ़ोन नंबर वाले संपर्क ढूंढें
+• एक टैप में मर्ज करें और एड्रेस बुक को साफ़ रखें
+
+बैकअप
+• जब चाहें संपर्कों का बैकअप बनाएँ
+• साप्ताहिक ऑटोमैटिक बैकअप चालू करें
+• बैकअप से कुछ ही सेकंड में रीस्टोर करें
+
+सुंदर और आसान
+• नाम, ईमेल या कंपनी से तुरंत खोजें
+• एक साथ कई संपर्क चुनें
+• लाइट और डार्क मोड, सेटिंग्स में स्विच के साथ
+• 20 भाषाओं में उपलब्ध
+
+गोपनीयता सबसे पहले
+आपके संपर्क आपके डिवाइस पर ही रहते हैं। ऐप आपकी एड्रेस बुक किसी सर्वर पर अपलोड नहीं करता।
+
+विज्ञापन हटाने और CSV एक्सपोर्ट जैसी अतिरिक्त सुविधाएँ अनलॉक करने के लिए Pro लें।
+
+सवाल या सुझाव हैं? सेटिंग्स से हमसे संपर्क करें। हम हर संदेश पढ़ते हैं।","1. आपके सभी संपर्क, सलीके से व्यवस्थित
+2. VCF या CSV फ़ाइलों से इंपोर्ट करें
+3. सेव करने से पहले हर संपर्क देखें
+4. सेकंडों में VCF या CSV में एक्सपोर्ट करें
+5. डुप्लिकेट संपर्क ढूंढें और मर्ज करें
+6. जब चाहें, संपर्कों का बैकअप लें
+7. डार्क मोड, आँखों के लिए आरामदायक"
+id,id,Contact Import&Export,"Impor, ekspor, cadangkan, dan rapikan kontak Anda dalam VCF atau CSV.","Contact Import&Export adalah cara mudah untuk memindahkan, mencadangkan, dan merapikan kontak di ponsel Anda.
+
+Ganti ponsel? Buku kontak berantakan? Butuh kontak dalam bentuk spreadsheet? Lakukan semuanya dengan beberapa ketukan.
+
+IMPOR
+• Impor kontak dari file VCF (vCard) dan CSV
+• Periksa setiap kontak sebelum disimpan dan batalkan pilihan yang tidak diinginkan
+• Tambahkan kode negara otomatis ke nomor lokal
+• Lihat riwayat impor terbaru
+
+EKSPOR
+• Ekspor semua kontak atau hanya yang dipilih
+• Pilih VCF (format standar) atau CSV (kompatibel spreadsheet, Pro)
+• Filter kontak yang memiliki nomor telepon
+• Simpan di perangkat atau bagikan ke aplikasi apa pun
+
+BERSIHKAN KONTAK GANDA
+• Temukan kontak dengan nomor telepon yang sama
+• Gabungkan dengan satu ketukan agar buku kontak tetap rapi
+
+CADANGAN
+• Buat cadangan kontak kapan saja
+• Aktifkan cadangan otomatis mingguan
+• Pulihkan dari cadangan dalam hitungan detik
+
+INDAH DAN MUDAH
+• Pencarian cepat berdasarkan nama, email, atau perusahaan
+• Pilih banyak kontak sekaligus
+• Mode terang dan gelap, dengan sakelar di Pengaturan
+• Tersedia dalam 20 bahasa
+
+PRIVASI NOMOR SATU
+Kontak Anda tetap di perangkat. Aplikasi tidak mengunggah buku kontak ke server mana pun.
+
+Tingkatkan ke Pro untuk menghapus iklan dan membuka fitur tambahan seperti ekspor CSV.
+
+Punya pertanyaan atau ide? Hubungi kami lewat Pengaturan. Kami membaca setiap pesan.","1. Semua kontak Anda, rapi dan teratur
+2. Impor dari file VCF atau CSV
+3. Periksa setiap kontak sebelum disimpan
+4. Ekspor ke VCF atau CSV dalam hitungan detik
+5. Temukan dan gabungkan kontak ganda
+6. Cadangkan kontak kapan saja
+7. Mode gelap, nyaman di mata"
+it-IT,it,Contact Import&Export,"Importa, esporta, salva e ripulisci i tuoi contatti in VCF o CSV.","Contact Import&Export è il modo semplice per spostare, salvare e mettere in ordine i contatti del tuo telefono.
+
+Cambi telefono? La rubrica è un caos? Ti serve un foglio di calcolo con i contatti? Fai tutto in pochi tocchi.
+
+IMPORTA
+• Importa i contatti da file VCF (vCard) e CSV
+• Controlla ogni contatto prima di salvare e deseleziona quelli che non vuoi
+• Aggiungi automaticamente il prefisso internazionale ai numeri locali
+• Consulta la cronologia delle importazioni recenti
+
+ESPORTA
+• Esporta tutti i contatti o solo quelli selezionati
+• Scegli VCF (formato standard) o CSV (compatibile con i fogli di calcolo, Pro)
+• Filtra i contatti che hanno un numero di telefono
+• Salva sul dispositivo o condividi con qualsiasi app
+
+ELIMINA I DUPLICATI
+• Trova i contatti con lo stesso numero di telefono
+• Uniscili con un tocco e tieni la rubrica in ordine
+
+BACKUP
+• Crea un backup dei contatti quando vuoi
+• Attiva il backup automatico settimanale
+• Ripristina da un backup in pochi secondi
+
+BELLA E SEMPLICE
+• Ricerca rapida per nome, e-mail o azienda
+• Seleziona molti contatti insieme
+• Modalità chiara e scura, con un interruttore nelle Impostazioni
+• Disponibile in 20 lingue
+
+PRIVACY PRIMA DI TUTTO
+I tuoi contatti restano sul dispositivo. L'app non carica la tua rubrica su nessun server.
+
+Passa a Pro per rimuovere la pubblicità e sbloccare extra come l'esportazione CSV.
+
+Domande o idee? Scrivici dalle Impostazioni. Leggiamo ogni messaggio.","1. Tutti i tuoi contatti, ben organizzati
+2. Importa da file VCF o CSV
+3. Controlla ogni contatto prima di salvare
+4. Esporta in VCF o CSV in pochi secondi
+5. Trova e unisci i contatti duplicati
+6. Fai il backup dei contatti quando vuoi
+7. Modalità scura, riposante per gli occhi"
+ja-JP,ja,Contact Import&Export,連絡先をVCF・CSVでインポート、エクスポート、バックアップ、整理。,"Contact Import&Exportは、スマートフォンの連絡先を移行・バックアップ・整理するためのシンプルなアプリです。
+
+機種変更するとき、連絡先が散らかっているとき、連絡先を表にしたいとき。数回のタップで完了します。
+
+インポート
+• VCF（vCard）とCSVファイルから連絡先をインポート
+• 保存前に連絡先を1件ずつ確認し、不要なものは選択解除
+• 国内番号に国番号を自動で追加
+• 最近のインポート履歴を表示
+
+エクスポート
+• すべての連絡先、または選択した連絡先だけをエクスポート
+• VCF（標準形式）またはCSV（表計算ソフト対応、Pro）を選択
+• 電話番号のある連絡先だけに絞り込み
+• 端末に保存、または好きなアプリで共有
+
+重複の整理
+• 同じ電話番号の連絡先を検出
+• ワンタップで統合して、連絡先をすっきり
+
+バックアップ
+• いつでも連絡先のバックアップを作成
+• 毎週の自動バックアップをオンにできます
+• バックアップから数秒で復元
+
+見やすく使いやすい
+• 名前、メール、会社名ですばやく検索
+• まとめて複数の連絡先を選択
+• ライトモード／ダークモードを設定で切り替え
+• 20言語に対応
+
+プライバシー第一
+連絡先は端末内に残ります。アプリが連絡先をサーバーにアップロードすることはありません。
+
+Proにアップグレードすると広告が消え、CSVエクスポートなどの追加機能が使えます。
+
+ご質問やご要望は設定画面からご連絡ください。すべてのメッセージに目を通しています。","1. 連絡先を すっきり整理
+2. VCF・CSVファイルから インポート
+3. 保存する前に 1件ずつ確認
+4. VCF・CSVに 数秒でエクスポート
+5. 重複した連絡先を 見つけて統合
+6. いつでも 連絡先をバックアップ
+7. ダークモードで 目にやさしく"
+ko-KR,ko,Contact Import&Export,"연락처를 VCF·CSV로 가져오고, 내보내고, 백업하고, 정리하세요.","Contact Import&Export는 휴대폰 속 연락처를 옮기고, 백업하고, 정리하는 가장 쉬운 방법입니다.
+
+휴대폰을 바꾸시나요? 연락처가 엉망인가요? 연락처를 표로 만들고 싶으신가요? 몇 번의 탭으로 끝내세요.
+
+가져오기
+• VCF(vCard) 및 CSV 파일에서 연락처 가져오기
+• 저장하기 전에 연락처를 하나씩 확인하고 원치 않는 항목은 선택 해제
+• 현지 번호에 국가 코드를 자동으로 추가
+• 최근 가져오기 기록 확인
+
+내보내기
+• 전체 연락처 또는 선택한 연락처만 내보내기
+• VCF(표준 형식) 또는 CSV(스프레드시트 호환, Pro) 선택
+• 전화번호가 있는 연락처만 필터링
+• 기기에 저장하거나 원하는 앱으로 공유
+
+중복 연락처 정리
+• 같은 전화번호를 가진 연락처 찾기
+• 한 번의 탭으로 병합해 주소록을 깔끔하게
+
+백업
+• 원할 때 언제든 연락처 백업 만들기
+• 매주 자동 백업 켜기
+• 백업에서 몇 초 만에 복원
+
+보기 좋고 쉬운 앱
+• 이름, 이메일, 회사로 빠르게 검색
+• 여러 연락처를 한 번에 선택
+• 라이트·다크 모드, 설정에서 전환
+• 20개 언어 지원
+
+개인정보 보호 우선
+연락처는 기기에만 저장됩니다. 앱은 주소록을 어떤 서버에도 업로드하지 않습니다.
+
+Pro로 업그레이드하면 광고가 사라지고 CSV 내보내기 같은 추가 기능을 사용할 수 있습니다.
+
+질문이나 아이디어가 있으신가요? 설정에서 문의해 주세요. 모든 메시지를 읽고 있습니다.","1. 연락처를 깔끔하게 정리
+2. VCF 또는 CSV 파일에서 가져오기
+3. 저장하기 전에 연락처를 하나씩 확인
+4. 몇 초 만에 VCF·CSV로 내보내기
+5. 중복 연락처를 찾아 병합
+6. 언제든지 연락처 백업
+7. 다크 모드로 눈이 편안하게"
+nl-NL,nl,Contact Import&Export,"Importeer, exporteer, maak back-ups en ruim contacten op met VCF of CSV.","Contact Import&Export is de eenvoudige manier om de contacten op je telefoon te verplaatsen, te back-uppen en op te ruimen.
+
+Nieuwe telefoon? Een rommelig adresboek? Je contacten als spreadsheet nodig? Regel het allemaal met een paar tikken.
+
+IMPORTEREN
+• Importeer contacten uit VCF- (vCard) en CSV-bestanden
+• Controleer elk contact voordat je opslaat en vink ongewenste contacten uit
+• Voeg automatisch het landnummer toe aan lokale nummers
+• Bekijk de geschiedenis van je laatste imports
+
+EXPORTEREN
+• Exporteer alle contacten of alleen je selectie
+• Kies VCF (standaardformaat) of CSV (geschikt voor spreadsheets, Pro)
+• Filter op contacten met een telefoonnummer
+• Sla op op je apparaat of deel met elke app
+
+DUBBELE CONTACTEN OPRUIMEN
+• Vind contacten met hetzelfde telefoonnummer
+• Voeg ze met één tik samen en houd je adresboek netjes
+
+BACK-UP
+• Maak een back-up van je contacten wanneer je wilt
+• Zet de wekelijkse automatische back-up aan
+• Herstel binnen enkele seconden vanuit een back-up
+
+MOOI EN MAKKELIJK
+• Snel zoeken op naam, e-mail of bedrijf
+• Selecteer veel contacten tegelijk
+• Lichte en donkere modus, met een schakelaar in Instellingen
+• Beschikbaar in 20 talen
+
+PRIVACY EERST
+Je contacten blijven op je apparaat. De app uploadt je adresboek naar geen enkele server.
+
+Neem Pro om advertenties te verwijderen en extra's zoals CSV-export te ontgrendelen.
+
+Vragen of ideeën? Neem contact met ons op via Instellingen. We lezen elk bericht.","1. Al je contacten, netjes geordend
+2. Importeer uit VCF- of CSV-bestanden
+3. Controleer elk contact voordat je opslaat
+4. Exporteer naar VCF of CSV in enkele seconden
+5. Vind en voeg dubbele contacten samen
+6. Maak een back-up wanneer je wilt
+7. Donkere modus, rustig voor de ogen"
+pl-PL,pl,Contact Import&Export,"Importuj, eksportuj, twórz kopie i porządkuj kontakty w VCF lub CSV.","Contact Import&Export to prosty sposób na przenoszenie, kopiowanie i porządkowanie kontaktów w telefonie.
+
+Zmieniasz telefon? Książka adresowa to bałagan? Potrzebujesz kontaktów w arkuszu? Zrobisz to kilkoma dotknięciami.
+
+IMPORT
+• Importuj kontakty z plików VCF (vCard) i CSV
+• Sprawdź każdy kontakt przed zapisaniem i odznacz niechciane
+• Automatycznie dodawaj numer kierunkowy kraju do numerów lokalnych
+• Historia ostatnich importów
+
+EKSPORT
+• Eksportuj wszystkie kontakty lub tylko wybrane
+• Wybierz VCF (format standardowy) lub CSV (zgodny z arkuszami, Pro)
+• Filtruj kontakty z numerem telefonu
+• Zapisz na urządzeniu lub udostępnij w dowolnej aplikacji
+
+USUŃ DUPLIKATY
+• Znajdź kontakty o tym samym numerze telefonu
+• Połącz je jednym dotknięciem i utrzymuj porządek w książce adresowej
+
+KOPIE ZAPASOWE
+• Twórz kopię kontaktów, kiedy chcesz
+• Włącz cotygodniową automatyczną kopię
+• Przywracaj z kopii w kilka sekund
+
+PIĘKNA I PROSTA
+• Szybkie wyszukiwanie po nazwie, e-mailu lub firmie
+• Zaznaczaj wiele kontaktów naraz
+• Tryb jasny i ciemny, przełącznik w Ustawieniach
+• Dostępna w 20 językach
+
+PRYWATNOŚĆ NA PIERWSZYM MIEJSCU
+Twoje kontakty zostają na urządzeniu. Aplikacja nie wysyła książki adresowej na żaden serwer.
+
+Przejdź na Pro, aby usunąć reklamy i odblokować dodatki, np. eksport do CSV.
+
+Pytania lub pomysły? Napisz do nas w Ustawieniach. Czytamy każdą wiadomość.","1. Wszystkie kontakty, uporządkowane
+2. Importuj z plików VCF lub CSV
+3. Sprawdź każdy kontakt przed zapisaniem
+4. Eksport do VCF lub CSV w kilka sekund
+5. Znajdź i połącz duplikaty kontaktów
+6. Kopia zapasowa kontaktów kiedy chcesz
+7. Tryb ciemny, delikatny dla oczu"
+pt-BR,pt,Importar e Exportar Contatos,"Importe, exporte, faça backup e organize seus contatos em VCF ou CSV.","Importação&Exportação de Contatos é o jeito simples de mover, fazer backup e organizar os contatos do seu celular.
+
+Trocando de celular? Agenda bagunçada? Precisa dos seus contatos em uma planilha? Faça tudo com poucos toques.
+
+IMPORTAR
+• Importe contatos de arquivos VCF (vCard) e CSV
+• Revise cada contato antes de salvar e desmarque os que não quiser
+• Adicione o código do país automaticamente aos números locais
+• Veja o histórico das suas últimas importações
+
+EXPORTAR
+• Exporte todos os contatos ou só os que você selecionar
+• Escolha VCF (formato padrão) ou CSV (compatível com planilhas, Pro)
+• Filtre os contatos que têm número de telefone
+• Salve no aparelho ou compartilhe com qualquer app
+
+LIMPE OS DUPLICADOS
+• Encontre contatos com o mesmo número de telefone
+• Una com um toque e mantenha a agenda em ordem
+
+BACKUP
+• Crie um backup dos seus contatos quando quiser
+• Ative o backup automático semanal
+• Restaure a partir de um backup em segundos
+
+BONITO E FÁCIL
+• Busca rápida por nome, e-mail ou empresa
+• Selecione vários contatos de uma vez
+• Modo claro e escuro, com um botão nas Configurações
+• Disponível em 20 idiomas
+
+PRIVACIDADE EM PRIMEIRO LUGAR
+Seus contatos ficam no seu aparelho. O app não envia sua agenda para nenhum servidor.
+
+Assine o Pro para remover anúncios e liberar extras como a exportação em CSV.
+
+Dúvidas ou ideias? Fale com a gente pelas Configurações. Lemos todas as mensagens.","1. Todos os seus contatos, bem organizados
+2. Importe de arquivos VCF ou CSV
+3. Revise cada contato antes de salvar
+4. Exporte em VCF ou CSV em segundos
+5. Encontre e una contatos duplicados
+6. Faça backup dos contatos quando quiser
+7. Modo escuro, mais conforto para os olhos"
+ro,ro,Contact Import&Export,"Importă, exportă, fă backup și curăță-ți contactele în VCF sau CSV.","Contact Import&Export este modul simplu de a muta, a salva și a pune în ordine contactele de pe telefon.
+
+Schimbi telefonul? Agenda e un haos? Ai nevoie de contactele într-un tabel? Rezolvi totul din câteva atingeri.
+
+IMPORT
+• Importă contacte din fișiere VCF (vCard) și CSV
+• Verifică fiecare contact înainte de salvare și debifează-le pe cele nedorite
+• Adaugă automat prefixul de țară la numerele locale
+• Vezi istoricul importurilor recente
+
+EXPORT
+• Exportă toate contactele sau doar pe cele selectate
+• Alege VCF (format standard) sau CSV (compatibil cu foile de calcul, Pro)
+• Filtrează contactele care au număr de telefon
+• Salvează pe dispozitiv sau trimite cu orice aplicație
+
+CURĂȚĂ DUPLICATELE
+• Găsește contactele cu același număr de telefon
+• Îmbină-le dintr-o atingere și păstrează agenda în ordine
+
+COPII DE REZERVĂ
+• Creează o copie a contactelor oricând vrei
+• Activează copia automată săptămânală
+• Restaurează dintr-o copie în câteva secunde
+
+FRUMOASĂ ȘI SIMPLĂ
+• Căutare rapidă după nume, e-mail sau companie
+• Selectează mai multe contacte deodată
+• Mod luminos și întunecat, cu un comutator în Setări
+• Disponibilă în 20 de limbi
+
+CONFIDENȚIALITATEA ÎNTÂI
+Contactele tale rămân pe dispozitiv. Aplicația nu încarcă agenda pe niciun server.
+
+Treci la Pro pentru a elimina reclamele și a debloca extra, precum exportul CSV.
+
+Întrebări sau idei? Scrie-ne din Setări. Citim fiecare mesaj.","1. Toate contactele tale, bine organizate
+2. Importă din fișiere VCF sau CSV
+3. Verifică fiecare contact înainte să salvezi
+4. Exportă în VCF sau CSV în câteva secunde
+5. Găsește și îmbină contactele duplicate
+6. Fă copii de rezervă oricând vrei
+7. Mod întunecat, plăcut pentru ochi"
+ru-RU,ru,Импорт и Экспорт Контактов,"Импорт, экспорт, резервные копии и очистка контактов в VCF или CSV.","Импорт и Экспорт Контактов — простой способ перенести, сохранить и привести в порядок контакты на телефоне.
+
+Меняете телефон? Адресная книга в беспорядке? Нужны контакты в виде таблицы? Всё делается в несколько касаний.
+
+ИМПОРТ
+• Импорт контактов из файлов VCF (vCard) и CSV
+• Проверьте каждый контакт перед сохранением и снимите отметку с лишних
+• Автоматическое добавление кода страны к местным номерам
+• История последних импортов
+
+ЭКСПОРТ
+• Экспорт всех контактов или только выбранных
+• Формат VCF (стандартный) или CSV (для таблиц, Pro)
+• Фильтр: только контакты с номером телефона
+• Сохранение на устройство или отправка через любое приложение
+
+ОЧИСТКА ДУБЛИКАТОВ
+• Поиск контактов с одинаковым номером телефона
+• Объединение одним касанием — адресная книга всегда в порядке
+
+РЕЗЕРВНЫЕ КОПИИ
+• Создавайте копию контактов в любой момент
+• Включите еженедельное автоматическое копирование
+• Восстановление из копии за секунды
+
+КРАСИВО И ПРОСТО
+• Быстрый поиск по имени, e-mail или компании
+• Выбор сразу нескольких контактов
+• Светлая и тёмная темы — переключатель в настройках
+• Доступно на 20 языках
+
+КОНФИДЕНЦИАЛЬНОСТЬ НА ПЕРВОМ МЕСТЕ
+Ваши контакты остаются на устройстве. Приложение не загружает адресную книгу на серверы.
+
+Перейдите на Pro, чтобы убрать рекламу и открыть дополнительные функции, например экспорт в CSV.
+
+Есть вопросы или идеи? Напишите нам в настройках. Мы читаем каждое сообщение.","1. Все ваши контакты в полном порядке
+2. Импорт из файлов VCF или CSV
+3. Проверьте каждый контакт перед сохранением
+4. Экспорт в VCF или CSV за секунды
+5. Находите и объединяйте дубликаты контактов
+6. Резервные копии контактов в любое время
+7. Тёмная тема берегёт глаза"
+th,th,Contact Import&Export,นำเข้า ส่งออก สำรองข้อมูล และจัดระเบียบรายชื่อด้วย VCF หรือ CSV,"Contact Import&Export คือวิธีง่าย ๆ ในการย้าย สำรอง และจัดระเบียบรายชื่อติดต่อในโทรศัพท์ของคุณ
+
+เปลี่ยนมือถือใหม่? สมุดโทรศัพท์รก? อยากได้รายชื่อเป็นตาราง? ทำได้ทั้งหมดในไม่กี่ครั้งที่แตะ
+
+นำเข้า
+• นำเข้ารายชื่อจากไฟล์ VCF (vCard) และ CSV
+• ตรวจสอบทุกรายชื่อก่อนบันทึก และยกเลิกรายชื่อที่ไม่ต้องการ
+• เพิ่มรหัสประเทศให้เบอร์ในประเทศอัตโนมัติ
+• ดูประวัติการนำเข้าล่าสุด
+
+ส่งออก
+• ส่งออกรายชื่อทั้งหมดหรือเฉพาะที่เลือก
+• เลือก VCF (รูปแบบมาตรฐาน) หรือ CSV (รองรับสเปรดชีต, Pro)
+• กรองเฉพาะรายชื่อที่มีเบอร์โทรศัพท์
+• บันทึกลงอุปกรณ์หรือแชร์ผ่านแอปใดก็ได้
+
+ล้างรายชื่อซ้ำ
+• ค้นหารายชื่อที่ใช้เบอร์โทรศัพท์เดียวกัน
+• รวมรายชื่อได้ในแตะเดียว ให้สมุดโทรศัพท์เป็นระเบียบ
+
+สำรองข้อมูล
+• สร้างข้อมูลสำรองรายชื่อได้ทุกเมื่อ
+• เปิดการสำรองอัตโนมัติรายสัปดาห์
+• กู้คืนจากข้อมูลสำรองได้ในไม่กี่วินาที
+
+สวยงามและใช้ง่าย
+• ค้นหาอย่างรวดเร็วด้วยชื่อ อีเมล หรือบริษัท
+• เลือกหลายรายชื่อพร้อมกัน
+• โหมดสว่างและโหมดมืด สลับได้ในการตั้งค่า
+• รองรับ 20 ภาษา
+
+ความเป็นส่วนตัวมาก่อน
+รายชื่อของคุณอยู่ในอุปกรณ์ แอปไม่อัปโหลดสมุดโทรศัพท์ไปยังเซิร์ฟเวอร์ใด ๆ
+
+อัปเกรดเป็น Pro เพื่อเอาโฆษณาออกและปลดล็อกฟีเจอร์เสริม เช่น การส่งออก CSV
+
+มีคำถามหรือไอเดีย? ติดต่อเราได้ที่การตั้งค่า เราอ่านทุกข้อความ","1. รายชื่อติดต่อทั้งหมด จัดระเบียบอย่างสวยงาม
+2. นำเข้าจากไฟล์ VCF หรือ CSV
+3. ตรวจสอบทุกรายชื่อ ก่อนบันทึก
+4. ส่งออกเป็น VCF หรือ CSV ในไม่กี่วินาที
+5. ค้นหาและรวม รายชื่อที่ซ้ำกัน
+6. สำรองข้อมูลรายชื่อ ได้ทุกเมื่อ
+7. โหมดมืด สบายตา"
+uk,uk,Contact Import&Export,"Імпорт, експорт, резервні копії та очищення контактів у VCF або CSV.","Contact Import&Export — простий спосіб перенести, зберегти й упорядкувати контакти на телефоні.
+
+Змінюєте телефон? Адресна книга в безладі? Потрібні контакти у вигляді таблиці? Усе робиться кількома дотиками.
+
+ІМПОРТ
+• Імпорт контактів із файлів VCF (vCard) і CSV
+• Перегляньте кожен контакт перед збереженням і зніміть позначку з зайвих
+• Автоматичне додавання коду країни до місцевих номерів
+• Історія останніх імпортів
+
+ЕКСПОРТ
+• Експорт усіх контактів або лише вибраних
+• Формат VCF (стандартний) або CSV (для таблиць, Pro)
+• Фільтр: лише контакти з номером телефону
+• Збереження на пристрій або надсилання через будь-який застосунок
+
+ОЧИЩЕННЯ ДУБЛІКАТІВ
+• Пошук контактів з однаковим номером телефону
+• Об'єднання одним дотиком — адресна книга завжди в порядку
+
+РЕЗЕРВНІ КОПІЇ
+• Створюйте копію контактів будь-коли
+• Увімкніть щотижневе автоматичне копіювання
+• Відновлення з копії за лічені секунди
+
+КРАСИВО Й ПРОСТО
+• Швидкий пошук за іменем, e-mail або компанією
+• Вибір одразу кількох контактів
+• Світла й темна теми — перемикач у налаштуваннях
+• Доступно 20 мовами
+
+КОНФІДЕНЦІЙНІСТЬ НАЙПЕРШЕ
+Ваші контакти залишаються на пристрої. Застосунок не завантажує адресну книгу на сервери.
+
+Перейдіть на Pro, щоб прибрати рекламу й відкрити додаткові функції, як-от експорт у CSV.
+
+Є запитання чи ідеї? Напишіть нам у налаштуваннях. Ми читаємо кожне повідомлення.","1. Усі ваші контакти в ідеальному порядку
+2. Імпорт із файлів VCF або CSV
+3. Перегляньте кожен контакт перед збереженням
+4. Експорт у VCF або CSV за лічені секунди
+5. Знаходьте й об'єднуйте дублікати контактів
+6. Резервні копії контактів будь-коли
+7. Темна тема беріже очі"
+vi,vi,Contact Import&Export,"Nhập, xuất, sao lưu và dọn dẹp danh bạ bằng VCF hoặc CSV.","Contact Import&Export là cách đơn giản để chuyển, sao lưu và sắp xếp danh bạ trên điện thoại của bạn.
+
+Đổi điện thoại? Danh bạ lộn xộn? Cần danh bạ dưới dạng bảng tính? Làm tất cả chỉ với vài lần chạm.
+
+NHẬP
+• Nhập liên hệ từ tệp VCF (vCard) và CSV
+• Xem lại từng liên hệ trước khi lưu và bỏ chọn những liên hệ không cần
+• Tự động thêm mã quốc gia vào số nội địa
+• Xem lịch sử các lần nhập gần đây
+
+XUẤT
+• Xuất toàn bộ liên hệ hoặc chỉ những liên hệ đã chọn
+• Chọn VCF (định dạng chuẩn) hoặc CSV (tương thích bảng tính, Pro)
+• Chỉ lọc các liên hệ có số điện thoại
+• Lưu vào thiết bị hoặc chia sẻ qua bất kỳ ứng dụng nào
+
+DỌN LIÊN HỆ TRÙNG LẶP
+• Tìm các liên hệ có cùng số điện thoại
+• Gộp chỉ với một lần chạm để danh bạ luôn gọn gàng
+
+SAO LƯU
+• Tạo bản sao lưu danh bạ bất cứ lúc nào
+• Bật sao lưu tự động hằng tuần
+• Khôi phục từ bản sao lưu trong vài giây
+
+ĐẸP VÀ DỄ DÙNG
+• Tìm nhanh theo tên, email hoặc công ty
+• Chọn nhiều liên hệ cùng lúc
+• Chế độ sáng và tối, có công tắc trong Cài đặt
+• Có sẵn 20 ngôn ngữ
+
+QUYỀN RIÊNG TƯ LÀ TRÊN HẾT
+Danh bạ của bạn nằm trên thiết bị. Ứng dụng không tải danh bạ lên bất kỳ máy chủ nào.
+
+Nâng cấp Pro để xóa quảng cáo và mở khóa tính năng bổ sung như xuất CSV.
+
+Có câu hỏi hoặc ý tưởng? Hãy liên hệ với chúng tôi trong Cài đặt. Chúng tôi đọc mọi tin nhắn.","1. Mọi liên hệ của bạn, gọn gàng ngăn nắp
+2. Nhập từ tệp VCF hoặc CSV
+3. Xem lại từng liên hệ trước khi lưu
+4. Xuất sang VCF hoặc CSV trong vài giây
+5. Tìm và gộp liên hệ trùng lặp
+6. Sao lưu liên hệ bất cứ lúc nào
+7. Chế độ tối, dịu mắt hơn"
+zh-CN,zh,联系人导入&导出,以 VCF 或 CSV 导入、导出、备份并整理你的联系人。,"联系人导入&导出让你轻松迁移、备份和整理手机里的联系人。
+
+换新手机？通讯录一团乱？需要把联系人导出成表格？只需轻点几下就能搞定。
+
+导入
+• 从 VCF（vCard）和 CSV 文件导入联系人
+• 保存前逐个检查联系人，并取消不需要的
+• 自动为本地号码添加国家代码
+• 查看最近的导入记录
+
+导出
+• 导出全部联系人，或只导出所选联系人
+• 可选 VCF（标准格式）或 CSV（兼容表格，Pro）
+• 只导出有电话号码的联系人
+• 保存到设备，或通过任意应用分享
+
+清理重复联系人
+• 找出电话号码相同的联系人
+• 一键合并，让通讯录保持整洁
+
+备份
+• 随时为联系人创建备份
+• 开启每周自动备份
+• 几秒钟即可从备份恢复
+
+美观易用
+• 按姓名、邮箱或公司快速搜索
+• 一次选择多个联系人
+• 浅色与深色模式，可在设置中切换
+• 支持 20 种语言
+
+隐私优先
+联系人始终保存在你的设备上，应用不会把通讯录上传到任何服务器。
+
+升级到 Pro 可移除广告，并解锁 CSV 导出等额外功能。
+
+有问题或想法？请在设置中联系我们，我们会阅读每一条消息。","1. 所有联系人 井井有条
+2. 从 VCF 或 CSV 文件导入
+3. 保存前 逐个检查联系人
+4. 几秒钟内 导出为 VCF 或 CSV
+5. 发现并合并 重复联系人
+6. 随时备份 你的联系人
+7. 深色模式 更护眼"

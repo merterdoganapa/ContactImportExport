@@ -1,0 +1,132 @@
+# -*- coding: utf-8 -*-
+"""Store headlines / feature-graphic texts for the other languages (h1..h7, fg_title, fg_tag).
+fg_title is the app name used in that locale (values-*/strings.xml)."""
+NAME = 'Contact\nImport&Export'
+
+EXTRA = {
+    'de': {
+        'h1': 'Alle Kontakte,\nschön geordnet', 'h2': 'Import aus\nVCF- oder CSV-Dateien',
+        'h3': 'Jeden Kontakt prüfen,\nbevor du speicherst', 'h4': 'Export als VCF oder CSV\nin Sekunden',
+        'h5': 'Doppelte Kontakte\nfinden und vereinen', 'h6': 'Sichere deine Kontakte\njederzeit',
+        'h7': 'Dunkelmodus,\nschonend für die Augen',
+        'fg_title': 'Kontakt Import\n& Export', 'fg_tag': 'Kontakte importieren, exportieren,\nsichern und aufräumen.',
+    },
+    'es': {
+        'h1': 'Todos tus contactos,\nbien organizados', 'h2': 'Importa desde\narchivos VCF o CSV',
+        'h3': 'Revisa cada contacto\nantes de guardar', 'h4': 'Exporta a VCF o CSV\nen segundos',
+        'h5': 'Detecta y une\ncontactos duplicados', 'h6': 'Copia de seguridad\ncuando quieras',
+        'h7': 'Modo oscuro,\ncómodo para la vista',
+        'fg_title': 'Contact Importación\n&Exportación', 'fg_tag': 'Importa, exporta, respalda y\nordena tus contactos.',
+    },
+    'fr': {
+        'h1': 'Tous vos contacts,\nbien organisés', 'h2': 'Importez depuis\ndes fichiers VCF ou CSV',
+        'h3': "Vérifiez chaque contact\navant d'enregistrer", 'h4': 'Exportez en VCF ou CSV\nen quelques secondes',
+        'h5': 'Repérez et fusionnez\nles doublons', 'h6': 'Sauvegardez vos contacts\nquand vous voulez',
+        'h7': 'Mode sombre,\nreposant pour les yeux',
+        'fg_title': 'Importation &\nExportation\nde Contacts', 'fg_tag': 'Importez, exportez, sauvegardez\net nettoyez vos contacts.',
+    },
+    'pt': {
+        'h1': 'Todos os seus contatos,\nbem organizados', 'h2': 'Importe de arquivos\nVCF ou CSV',
+        'h3': 'Revise cada contato\nantes de salvar', 'h4': 'Exporte em VCF ou CSV\nem segundos',
+        'h5': 'Encontre e una\ncontatos duplicados', 'h6': 'Faça backup dos contatos\nquando quiser',
+        'h7': 'Modo escuro,\nmais conforto para os olhos',
+        'fg_title': 'Importação&\nExportação\nde Contatos', 'fg_tag': 'Importe, exporte, faça backup\ne organize seus contatos.',
+    },
+    'it': {
+        'h1': 'Tutti i tuoi contatti,\nben organizzati', 'h2': 'Importa da file\nVCF o CSV',
+        'h3': 'Controlla ogni contatto\nprima di salvare', 'h4': 'Esporta in VCF o CSV\nin pochi secondi',
+        'h5': 'Trova e unisci\ni contatti duplicati', 'h6': 'Fai il backup dei contatti\nquando vuoi',
+        'h7': 'Modalità scura,\nriposante per gli occhi',
+        'fg_title': NAME, 'fg_tag': 'Importa, esporta, salva e\nripulisci i tuoi contatti.',
+    },
+    'ru': {
+        'h1': 'Все ваши контакты\nв полном порядке', 'h2': 'Импорт из файлов\nVCF или CSV',
+        'h3': 'Проверьте каждый контакт\nперед сохранением', 'h4': 'Экспорт в VCF или CSV\nза секунды',
+        'h5': 'Находите и объединяйте\nдубликаты контактов', 'h6': 'Резервные копии\nконтактов в любое время',
+        'h7': 'Тёмная тема\nберегёт глаза',
+        'fg_title': 'Импорт и\nЭкспорт\nКонтактов', 'fg_tag': 'Импорт, экспорт, резервное копирование\nи очистка контактов.',
+    },
+    'uk': {
+        'h1': 'Усі ваші контакти\nв ідеальному порядку', 'h2': 'Імпорт із файлів\nVCF або CSV',
+        'h3': 'Перегляньте кожен контакт\nперед збереженням', 'h4': 'Експорт у VCF або CSV\nза лічені секунди',
+        'h5': "Знаходьте й об'єднуйте\nдублікати контактів", 'h6': 'Резервні копії\nконтактів будь-коли',
+        'h7': 'Темна тема\nберіже очі',
+        'fg_title': NAME, 'fg_tag': 'Імпорт, експорт, резервне копіювання\nта впорядкування контактів.',
+    },
+    'pl': {
+        'h1': 'Wszystkie kontakty,\nuporządkowane', 'h2': 'Importuj z plików\nVCF lub CSV',
+        'h3': 'Sprawdź każdy kontakt\nprzed zapisaniem', 'h4': 'Eksport do VCF lub CSV\nw kilka sekund',
+        'h5': 'Znajdź i połącz\nduplikaty kontaktów', 'h6': 'Kopia zapasowa kontaktów\nkiedy chcesz',
+        'h7': 'Tryb ciemny,\ndelikatny dla oczu',
+        'fg_title': NAME, 'fg_tag': 'Importuj, eksportuj, twórz kopie\ni porządkuj kontakty.',
+    },
+    'nl': {
+        'h1': 'Al je contacten,\nnetjes geordend', 'h2': 'Importeer uit\nVCF- of CSV-bestanden',
+        'h3': 'Controleer elk contact\nvoordat je opslaat', 'h4': 'Exporteer naar VCF of CSV\nin enkele seconden',
+        'h5': 'Vind en voeg dubbele\ncontacten samen', 'h6': 'Maak een back-up\nwanneer je wilt',
+        'h7': 'Donkere modus,\nrustig voor de ogen',
+        'fg_title': NAME, 'fg_tag': 'Importeer, exporteer, maak back-ups\nen ruim je contacten op.',
+    },
+    'in': {
+        'h1': 'Semua kontak Anda,\nrapi dan teratur', 'h2': 'Impor dari\nfile VCF atau CSV',
+        'h3': 'Periksa setiap kontak\nsebelum disimpan', 'h4': 'Ekspor ke VCF atau CSV\ndalam hitungan detik',
+        'h5': 'Temukan dan gabungkan\nkontak ganda', 'h6': 'Cadangkan kontak\nkapan saja',
+        'h7': 'Mode gelap,\nnyaman di mata',
+        'fg_title': NAME, 'fg_tag': 'Impor, ekspor, cadangkan, dan\nrapikan kontak Anda.',
+    },
+    'ro': {
+        'h1': 'Toate contactele tale,\nbine organizate', 'h2': 'Importă din\nfișiere VCF sau CSV',
+        'h3': 'Verifică fiecare contact\ninainte să salvezi'.replace('inainte', 'înainte'),
+        'h4': 'Exportă în VCF sau CSV\nîn câteva secunde', 'h5': 'Găsește și îmbină\ncontactele duplicate',
+        'h6': 'Fă copii de rezervă\noricând vrei', 'h7': 'Mod întunecat,\nplăcut pentru ochi',
+        'fg_title': NAME, 'fg_tag': 'Importă, exportă, fă backup și\ncurăță-ți contactele.',
+    },
+    'vi': {
+        'h1': 'Mọi liên hệ của bạn,\ngọn gàng ngăn nắp', 'h2': 'Nhập từ tệp\nVCF hoặc CSV',
+        'h3': 'Xem lại từng liên hệ\ntrước khi lưu', 'h4': 'Xuất sang VCF hoặc CSV\ntrong vài giây',
+        'h5': 'Tìm và gộp\nliên hệ trùng lặp', 'h6': 'Sao lưu liên hệ\nbất cứ lúc nào',
+        'h7': 'Chế độ tối,\ndịu mắt hơn',
+        'fg_title': NAME, 'fg_tag': 'Nhập, xuất, sao lưu và\ndọn dẹp danh bạ của bạn.',
+    },
+    'zh': {
+        'h1': '所有联系人\n井井有条', 'h2': '从 VCF 或 CSV\n文件导入',
+        'h3': '保存前\n逐个检查联系人', 'h4': '几秒钟内\n导出为 VCF 或 CSV',
+        'h5': '发现并合并\n重复联系人', 'h6': '随时备份\n你的联系人', 'h7': '深色模式\n更护眼',
+        'fg_title': '联系人\n导入&导出', 'fg_tag': '导入、导出、备份\n并整理你的联系人。',
+    },
+    'ja': {
+        'h1': '連絡先を\nすっきり整理', 'h2': 'VCF・CSVファイルから\nインポート',
+        'h3': '保存する前に\n1件ずつ確認', 'h4': 'VCF・CSVに\n数秒でエクスポート',
+        'h5': '重複した連絡先を\n見つけて統合', 'h6': 'いつでも\n連絡先をバックアップ',
+        'h7': 'ダークモードで\n目にやさしく',
+        'fg_title': NAME, 'fg_tag': '連絡先のインポート、エクスポート、\nバックアップ、整理に。',
+    },
+    'ko': {
+        'h1': '연락처를\n깔끔하게 정리', 'h2': 'VCF 또는 CSV 파일에서\n가져오기',
+        'h3': '저장하기 전에\n연락처를 하나씩 확인', 'h4': '몇 초 만에\nVCF·CSV로 내보내기',
+        'h5': '중복 연락처를\n찾아 병합', 'h6': '언제든지\n연락처 백업',
+        'h7': '다크 모드로\n눈이 편안하게',
+        'fg_title': NAME, 'fg_tag': '연락처 가져오기, 내보내기,\n백업, 정리까지.',
+    },
+    'th': {
+        'h1': 'รายชื่อติดต่อทั้งหมด\nจัดระเบียบอย่างสวยงาม', 'h2': 'นำเข้าจากไฟล์\nVCF หรือ CSV',
+        'h3': 'ตรวจสอบทุกรายชื่อ\nก่อนบันทึก', 'h4': 'ส่งออกเป็น VCF หรือ CSV\nในไม่กี่วินาที',
+        'h5': 'ค้นหาและรวม\nรายชื่อที่ซ้ำกัน', 'h6': 'สำรองข้อมูลรายชื่อ\nได้ทุกเมื่อ',
+        'h7': 'โหมดมืด\nสบายตา',
+        'fg_title': NAME, 'fg_tag': 'นำเข้า ส่งออก สำรองข้อมูล\nและจัดระเบียบรายชื่อของคุณ',
+    },
+    'hi': {
+        'h1': 'आपके सभी संपर्क,\nसलीके से व्यवस्थित', 'h2': 'VCF या CSV फ़ाइलों से\nइंपोर्ट करें',
+        'h3': 'सेव करने से पहले\nहर संपर्क देखें', 'h4': 'सेकंडों में VCF या\nCSV में एक्सपोर्ट करें',
+        'h5': 'डुप्लिकेट संपर्क\nढूंढें और मर्ज करें', 'h6': 'जब चाहें,\nसंपर्कों का बैकअप लें',
+        'h7': 'डार्क मोड,\nआँखों के लिए आरामदायक',
+        'fg_title': NAME, 'fg_tag': 'संपर्क इंपोर्ट, एक्सपोर्ट,\nबैकअप और साफ़ करें।',
+    },
+    'ar': {
+        'h1': 'كل جهات اتصالك\nمرتبة بأناقة', 'h2': 'استورد من ملفات\nVCF أو CSV',
+        'h3': 'راجع كل جهة اتصال\nقبل الحفظ', 'h4': 'صدّر إلى VCF أو CSV\nفي ثوانٍ',
+        'h5': 'اكتشف جهات الاتصال\nالمكررة ودمجها', 'h6': 'انسخ جهات اتصالك\nاحتياطيًا متى شئت',
+        'h7': 'الوضع الداكن\nمريح للعين',
+        'fg_title': 'استيراد وتصدير\nجهات الاتصال', 'fg_tag': 'استورد وصدّر واحفظ نسخًا احتياطية\nونظّف جهات اتصالك.',
+    },
+}
