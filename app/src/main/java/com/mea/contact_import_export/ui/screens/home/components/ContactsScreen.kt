@@ -106,7 +106,8 @@ fun ContactsScreen(
         sourceContacts.filter { contact ->
             contact.name.contains(searchText, ignoreCase = true) ||
                     contact.phoneNumber.orEmpty().contains(searchText, ignoreCase = true) ||
-                    contact.email.orEmpty().contains(searchText, ignoreCase = true)
+                    contact.email.orEmpty().contains(searchText, ignoreCase = true) ||
+                    contact.organization.contains(searchText, ignoreCase = true)
         }
     }
 
