@@ -1,0 +1,180 @@
+<en-US>
+• Rebuilt import: preview VCF/CSV files, pick contacts and save them to your phone
+• Better VCF/CSV export, plus save to device
+• New backups screen with restore and weekly auto backup
+• Merge duplicate contacts
+• Add a country code to numbers during import
+• Fixed contacts permission, listing and filter issues
+• Ad and privacy improvements
+</en-US>
+<tr-TR>
+• Yenilenen içe aktarma: VCF/CSV dosyalarını önizleyin, kişileri seçin ve telefonunuza kaydedin
+• Daha iyi VCF/CSV dışa aktarma ve cihaza kaydetme
+• Geri yükleme ve haftalık otomatik yedekleme içeren yeni yedekler ekranı
+• Çift kayıtlı kişileri birleştirme
+• İçe aktarma sırasında numaralara ülke kodu ekleme
+• Kişi izni, listeleme ve filtre sorunları giderildi
+• Reklam ve gizlilik iyileştirmeleri
+</tr-TR>
+<ar>
+• استيراد مُعاد بناؤه: معاينة ملفات VCF/CSV واختيار جهات الاتصال وحفظها على هاتفك
+• تصدير أفضل بصيغتي VCF/CSV مع إمكانية الحفظ على الجهاز
+• شاشة جديدة للنسخ الاحتياطية مع الاستعادة والنسخ الاحتياطي الأسبوعي التلقائي
+• دمج جهات الاتصال المكررة
+• إضافة رمز الدولة إلى الأرقام أثناء الاستيراد
+• إصلاح مشكلات إذن جهات الاتصال والعرض والتصفية
+• تحسينات على الإعلانات والخصوصية
+</ar>
+<de-DE>
+• Neu gestalteter Import: VCF/CSV-Dateien in der Vorschau ansehen, Kontakte auswählen und auf dem Handy speichern
+• Besserer VCF/CSV-Export, jetzt auch mit Speichern auf dem Gerät
+• Neuer Sicherungsbildschirm mit Wiederherstellung und wöchentlicher automatischer Sicherung
+• Doppelte Kontakte zusammenführen
+• Beim Import eine Ländervorwahl zu Nummern hinzufügen
+• Probleme mit Kontaktberechtigung, Liste und Filtern behoben
+• Verbesserungen bei Werbung und Datenschutz
+</de-DE>
+<es-ES>
+• Importación renovada: previsualiza archivos VCF/CSV, elige contactos y guárdalos en tu teléfono
+• Mejor exportación a VCF/CSV, además de guardar en el dispositivo
+• Nueva pantalla de copias de seguridad con restauración y copia automática semanal
+• Une contactos duplicados
+• Añade un prefijo de país a los números durante la importación
+• Corregidos problemas con el permiso de contactos, la lista y los filtros
+• Mejoras en anuncios y privacidad
+</es-ES>
+<fr-FR>
+• Import repensé : prévisualisez les fichiers VCF/CSV, choisissez des contacts et enregistrez-les sur votre téléphone
+• Meilleur export VCF/CSV, avec enregistrement sur l'appareil
+• Nouvel écran de sauvegardes avec restauration et sauvegarde automatique hebdomadaire
+• Fusion des contacts en double
+• Ajout d'un indicatif de pays aux numéros lors de l'import
+• Correction des problèmes d'autorisation, de liste et de filtres
+• Améliorations des publicités et de la confidentialité
+</fr-FR>
+<hi-IN>
+• नया इंपोर्ट: VCF/CSV फ़ाइलों का पूर्वावलोकन करें, संपर्क चुनें और उन्हें अपने फ़ोन में सेव करें
+• बेहतर VCF/CSV एक्सपोर्ट, साथ ही डिवाइस में सेव करने की सुविधा
+• रीस्टोर और साप्ताहिक ऑटो बैकअप वाली नई बैकअप स्क्रीन
+• डुप्लिकेट संपर्कों को मर्ज करें
+• इंपोर्ट के दौरान नंबरों में देश कोड जोड़ें
+• संपर्क अनुमति, सूची और फ़िल्टर की समस्याएँ ठीक की गईं
+• विज्ञापन और गोपनीयता में सुधार
+</hi-IN>
+<id>
+• Impor dirombak: pratinjau file VCF/CSV, pilih kontak, lalu simpan ke ponsel Anda
+• Ekspor VCF/CSV lebih baik, plus simpan ke perangkat
+• Layar cadangan baru dengan pemulihan dan cadangan otomatis mingguan
+• Gabungkan kontak ganda
+• Tambahkan kode negara ke nomor saat impor
+• Memperbaiki masalah izin kontak, daftar, dan filter
+• Peningkatan iklan dan privasi
+</id>
+<it-IT>
+• Importazione rinnovata: visualizza l'anteprima dei file VCF/CSV, scegli i contatti e salvali sul telefono
+• Esportazione VCF/CSV migliorata, con salvataggio sul dispositivo
+• Nuova schermata dei backup con ripristino e backup automatico settimanale
+• Unisci i contatti duplicati
+• Aggiungi un prefisso internazionale ai numeri durante l'importazione
+• Risolti problemi con l'autorizzazione dei contatti, l'elenco e i filtri
+• Miglioramenti a pubblicità e privacy
+</it-IT>
+<ja-JP>
+• インポートを刷新：VCF/CSVファイルをプレビューし、連絡先を選んでスマートフォンに保存
+• VCF/CSVエクスポートを改善し、端末への保存にも対応
+• 復元と毎週の自動バックアップに対応した新しいバックアップ画面
+• 重複した連絡先を統合
+• インポート時に番号へ国番号を追加
+• 連絡先の権限、一覧表示、フィルターの問題を修正
+• 広告とプライバシーを改善
+</ja-JP>
+<ko-KR>
+• 가져오기 개편: VCF/CSV 파일을 미리 보고 연락처를 선택해 휴대폰에 저장하세요
+• 더 좋아진 VCF/CSV 내보내기와 기기에 저장 기능
+• 복원과 주간 자동 백업을 지원하는 새 백업 화면
+• 중복 연락처 병합
+• 가져오기 중 번호에 국가 코드 추가
+• 연락처 권한, 목록, 필터 문제 수정
+• 광고 및 개인정보 보호 개선
+</ko-KR>
+<nl-NL>
+• Vernieuwde import: bekijk VCF/CSV-bestanden vooraf, kies contacten en sla ze op je telefoon op
+• Betere VCF/CSV-export, plus opslaan op je apparaat
+• Nieuw back-upscherm met herstel en wekelijkse automatische back-up
+• Dubbele contacten samenvoegen
+• Voeg tijdens het importeren een landnummer toe aan nummers
+• Problemen met contactmachtiging, lijst en filters opgelost
+• Verbeteringen voor advertenties en privacy
+</nl-NL>
+<pl-PL>
+• Przebudowany import: podejrzyj pliki VCF/CSV, wybierz kontakty i zapisz je w telefonie
+• Lepszy eksport do VCF/CSV oraz zapis na urządzeniu
+• Nowy ekran kopii zapasowych z przywracaniem i cotygodniową kopią automatyczną
+• Łączenie zduplikowanych kontaktów
+• Dodawanie numeru kierunkowego kraju do numerów podczas importu
+• Naprawiono problemy z uprawnieniem do kontaktów, listą i filtrami
+• Ulepszenia reklam i prywatności
+</pl-PL>
+<pt-BR>
+• Importação reformulada: visualize arquivos VCF/CSV, escolha contatos e salve no seu celular
+• Exportação VCF/CSV melhorada, com opção de salvar no dispositivo
+• Nova tela de backups com restauração e backup automático semanal
+• Una contatos duplicados
+• Adicione o código do país aos números durante a importação
+• Corrigidos problemas de permissão de contatos, lista e filtros
+• Melhorias em anúncios e privacidade
+</pt-BR>
+<ro>
+• Import reconstruit: previzualizează fișierele VCF/CSV, alege contactele și salvează-le pe telefon
+• Export VCF/CSV îmbunătățit, plus salvare pe dispozitiv
+• Ecran nou pentru copii de rezervă, cu restaurare și copie automată săptămânală
+• Îmbinarea contactelor duplicate
+• Adaugă un prefix de țară la numere în timpul importului
+• Rezolvate problemele legate de permisiunea pentru contacte, listă și filtre
+• Îmbunătățiri pentru reclame și confidențialitate
+</ro>
+<ru-RU>
+• Переработанный импорт: просматривайте файлы VCF/CSV, выбирайте контакты и сохраняйте их на телефон
+• Улучшенный экспорт в VCF/CSV и сохранение на устройство
+• Новый экран резервных копий с восстановлением и еженедельным автоматическим копированием
+• Объединение дубликатов контактов
+• Добавление кода страны к номерам при импорте
+• Исправлены проблемы с разрешением на контакты, списком и фильтрами
+• Улучшения рекламы и конфиденциальности
+</ru-RU>
+<th>
+• ปรับปรุงการนำเข้าใหม่: ดูตัวอย่างไฟล์ VCF/CSV เลือกรายชื่อ แล้วบันทึกลงโทรศัพท์
+• ส่งออก VCF/CSV ดีขึ้น และบันทึกลงอุปกรณ์ได้
+• หน้าจอการสำรองข้อมูลใหม่ พร้อมการกู้คืนและการสำรองอัตโนมัติรายสัปดาห์
+• รวมรายชื่อที่ซ้ำกัน
+• เพิ่มรหัสประเทศให้กับเบอร์ระหว่างการนำเข้า
+• แก้ไขปัญหาสิทธิ์เข้าถึงรายชื่อ การแสดงรายการ และตัวกรอง
+• ปรับปรุงโฆษณาและความเป็นส่วนตัว
+</th>
+<uk>
+• Оновлений імпорт: переглядайте файли VCF/CSV, обирайте контакти й зберігайте їх на телефон
+• Покращений експорт у VCF/CSV і збереження на пристрій
+• Новий екран резервних копій із відновленням і щотижневим автоматичним копіюванням
+• Об'єднання дублікатів контактів
+• Додавання коду країни до номерів під час імпорту
+• Виправлено проблеми з дозволом на контакти, списком і фільтрами
+• Покращення реклами та конфіденційності
+</uk>
+<vi>
+• Nhập được làm mới: xem trước tệp VCF/CSV, chọn liên hệ và lưu vào điện thoại
+• Xuất VCF/CSV tốt hơn, kèm lưu vào thiết bị
+• Màn hình sao lưu mới với khôi phục và sao lưu tự động hằng tuần
+• Gộp các liên hệ trùng lặp
+• Thêm mã quốc gia vào số điện thoại khi nhập
+• Sửa lỗi quyền truy cập danh bạ, danh sách và bộ lọc
+• Cải thiện quảng cáo và quyền riêng tư
+</vi>
+<zh-CN>
+• 全新导入：预览 VCF/CSV 文件，选择联系人并保存到手机
+• 更好的 VCF/CSV 导出，并支持保存到设备
+• 新的备份界面，支持恢复和每周自动备份
+• 合并重复联系人
+• 导入时为号码添加国家代码
+• 修复联系人权限、列表和筛选问题
+• 改进广告和隐私
+</zh-CN>
